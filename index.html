@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>April portfolio</title>
-<meta name="claude:search" content="A one-page designer portfolio with sample content. Nine full-screen sections run from an introduction through branding, social media, e-commerce, packaging, print, campaigns, video and website design, with a thumbnail rail on the right, a dark grey slide-out bio panel on the left, links to a full project deck and a full-screen view. Black background, light grotesque lettering and drawn, gently moving artwork.">
+<meta name="claude:search" content="A one-page designer portfolio with some sample content. Nine full-screen sections run from an introduction through branding, social media, e-commerce, packaging, print, campaigns, video and website design, with a thumbnail rail on the right, a dark grey slide-out bio panel on the left, links to a full project deck and a full-screen view. Black background, light grotesque lettering and drawn, gently moving artwork.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Host+Grotesk:wght@300;400;500&display=swap">
 <style>
 :root{color-scheme:dark;--wine:#000;--deep:#000;--pink:#262626;--ink:#f5f3ef;--grey:#a19f9a;--rule:#454543;--coral:#e2745c;--pale:#fbe6ea;--dim:#c99aac;--red:#ff5a3c;--peek:0px;--rail:68px;--panel:min(360px,80vw)}
@@ -58,8 +58,8 @@ section.on svg *{animation-play-state:running}
 <main id="stage" tabindex="-1">
 <section id="hi" class="on" data-i="0">
 <div style="min-height:0">
-<svg class="art" style="cursor:default" viewBox="0 0 640 520" role="img" aria-label="Illustrated portrait of a person with cropped hair and round glasses">
-<g id="a0"><rect width="640" height="520" fill="#ff5a3c"/><circle cx="470" cy="180" r="130" fill="#ffc7a8"/><path d="M0 400q90-70 170-20t150-10 160 0 160-30v180H0z" fill="#d93a26"/>
+<svg class="art" style="cursor:default" viewBox="-142 0 924 520" role="img" aria-label="Illustrated portrait of a person with cropped hair and round glasses">
+<g id="a0"><rect x="-143" width="926" height="520" fill="#ff5a3c"/><circle cx="470" cy="180" r="130" fill="#ffc7a8"/><path d="M0 400q90-70 170-20t150-10 160 0 160-30v180H0z" fill="#d93a26"/><path d="M-143 420Q-60 450 1 399V520H-143zM639 340Q710 312 783 352V520H639z" fill="#d93a26"/>
 <path d="M130 520c6-96 70-128 190-132s184 36 190 132z" fill="#2b3f9e"/><path d="M320 388c120 4 184 36 190 132H390c0-60-20-110-70-132z" fill="#1f2d78"/>
 <path d="M272 330h96v66q-48 50-96 0z" fill="#a9623f"/><path d="M272 350q50 44 96 6v18q-48 34-96 0z" fill="#8a4a2e"/>
 <ellipse cx="212" cy="246" rx="20" ry="30" fill="#a9623f"/><ellipse cx="428" cy="246" rx="20" ry="30" fill="#8a4a2e"/>
@@ -70,14 +70,14 @@ section.on svg *{animation-play-state:running}
 <path d="M318 250q-14 34 6 36" stroke="#8a4a2e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M286 318q36 24 70-4" stroke="#2b0f1e" stroke-width="7" fill="none" stroke-linecap="round"/>
 <path d="M250 190q20-14 42-4M350 186q22-10 40 4" stroke="#2b0f1e" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="212" cy="284" r="8" fill="#ffd84a"/></g>
 </svg></div>
-<div class="txt"><p>Introduction</p><h1>April turns ideas into clear, <span style="white-space:nowrap">good-looking</span> designs.</h1>
+<div class="txt"><p>Introduction</p><h1>Scroll to explore my work</h1>
 <p>Some projects shown are samples.<br><button id="more" type="button">Read the bio</button></p></div>
 </section>
 </main>
 
 <style>
 #rail{position:fixed;right:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:none}
-#rail button{flex:none;height:min(58px,10vh);padding:4px 10px;opacity:.4}
+#rail button{flex:none;height:min(46px,9vh);padding:4px 10px;opacity:.4}
 #rail button:hover{opacity:.8}
 #rail button[aria-current]{opacity:1}
 #rail svg{width:100%;height:100%;display:block}
@@ -117,7 +117,7 @@ section.on svg *{animation-play-state:running}
 #grip text{font:400 12px "Scto Grotesk A","Host Grotesk",system-ui,sans-serif;letter-spacing:.05em;fill:var(--ink)}
 #grip:focus-visible{outline:0}#grip:focus-visible .front{stroke:var(--coral);stroke-width:2}
 #grip .no,.open #grip .hi{display:none}.open #grip .no{display:inline}
-@media(max-width:600px){main section{padding-left:40px}}
+@media(max-width:600px){}
 #hint{position:absolute;top:0;height:100%;right:0;width:var(--peek);background:var(--pink);outline:0}
 .open #hint{display:none}
 #pop{position:fixed;z-index:5;width:220px;height:160px;pointer-events:none;display:none;transform:rotate(-4deg)}
@@ -140,7 +140,7 @@ section.on svg *{animation-play-state:running}
 <p id="upd"><span>Last updated</span><span>December 2026</span></p>
 </div>
 <button id="hint" type="button" tabindex="-1" aria-hidden="true"></button>
-<button id="grip" type="button" aria-label="Open bio" aria-expanded="false" aria-controls="in"><svg viewBox="0 0 30 120" aria-hidden="true"><g fill="var(--pink)"><path d="M-1 0H0C0 7 3 10 10 10H12V110H10C3 110 0 113 0 120H-1Z"/><g id="slide"><path class="front" d="M-40 10H22Q30 10 30 18V102Q30 110 22 110H-40Z"/><g transform="translate(19 60) rotate(-90)" text-anchor="middle"><text class="hi">APRIL 01</text><text class="no">CLOSE</text></g></g></g></svg></button>
+<button id="grip" type="button" aria-label="Open bio" aria-expanded="false" aria-controls="in"><svg viewBox="0 0 30 120" aria-hidden="true"><g fill="var(--pink)"><path d="M-1 0H0C0 7 3 10 10 10H12V110H10C3 110 0 113 0 120H-1Z"/><g id="slide"><path class="front" d="M-40 10H22Q30 10 30 18V102Q30 110 22 110H-40Z"/><g id="lab" transform="translate(19 60) rotate(-90)" text-anchor="middle"><text class="hi">APRIL 01</text><text class="no">CLOSE</text></g></g></g></svg></button>
 </aside>
 <div id="pop" aria-hidden="true"></div><div id="tip" aria-hidden="true"></div>
 
@@ -157,37 +157,72 @@ section.on svg *{animation-play-state:running}
 </style>
 <dialog id="box" aria-label="Full-screen artwork"><button type="button" aria-label="Close full-screen artwork"></button><p>Click anywhere to close</p></dialog>
 
+<style>
+/* Phones: a feed of full-width visuals. The bio is a sheet that rises from the bottom, with its folder tab on the top edge */
+@media(max-width:700px){
+:root{--rail:0px}
+#rail,#tip{display:none}
+main{scroll-snap-type:none;transition:opacity .3s}
+.open main{opacity:.3}
+main section{height:auto;display:block;padding:0 0 44px}
+main .art{height:auto;aspect-ratio:16/9}
+.cap{padding:14px 20px 0}
+.cap h2{font-size:23px}
+.all{font-size:16px}
+main section:last-child{padding-bottom:104px}
+#hi{height:calc(100vh - 64px);height:calc(100svh - 64px);display:grid;gap:22px;padding-bottom:36px}
+#hi>div:first-child{overflow:hidden;position:relative}
+#hi .art{position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:924/520;max-width:none;transform:translateX(-50%)}
+#hi .txt{padding:0 20px;gap:8px}
+#hi h1{font-size:clamp(27px,8vw,34px)}
+#hi .txt p+h1~p{font-size:15px}#hi .txt>p:first-child{font-size:12px}
+#bio{top:auto;width:100%;transform:translateY(100%)}
+#in{height:auto;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);padding:26px 20px 30px;overscroll-behavior:contain;background:var(--pink)}
+#in h2{font-size:32px}
+#say{max-width:none;font-size:16px}
+#idx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
+#idx button{min-height:40px;font-size:15px}
+#in dl{grid-template-columns:92px minmax(0,1fr);gap:0;font-size:15px;line-height:36px}
+#in dd a{display:block}
+#grip{left:auto;right:16px;top:-44px;width:120px;height:44px;margin:0;clip-path:inset(-20px -10px 0 -10px)}
+#grip svg{position:absolute;left:0;top:44px;transform:rotate(-90deg);transform-origin:0 0}
+#lab{transform:translate(10.5px,60px) rotate(90deg)}
+#box{padding:0 0 24px}
+}
+@media(max-width:380px){#idx button{font-size:14px}}
+</style>
+
 <script>
 {
 /* Edit the work here. For a video give video and poster file names in place of art. art is SVG markup; for a photo use <image href="photo.jpg" width="800" height="500"/> */
 /* Where "View All Projects" goes. Give one section its own page by adding link:"https://..." to it */
 const all="https://monthofapriil-portfolio.my.canva.site/";
 const work=[
-{section:"Branding",name:"Rico",type:"Jitter motion template, shown as a sample",info:"A brand kit in motion. Type pairing, colour, photography and wordmark sit together on one moving board.",year:"2025",w:720,h:720,video:"branding.mp4",poster:"branding.jpg"},
-{section:"Social and Digital",link:"https://monthofapriil-portfolio.my.canva.site/social-media",name:"Social media posts",type:"Social media",info:"Post designs for food, pet care and home living brands.",year:"2026",w:1152,h:720,video:"social.mp4",poster:"social.jpg"},
-{section:"E - Commerce",link:"https://monthofapriil-portfolio.my.canva.site/e-commerce",name:"Slow Kiln shop",type:"Online store",info:"A small shop with the basket always in view, so buying a cup never means leaving the shelf.",year:"2025",w:800,h:500,
-art:`<rect width="800" height="500" fill="#0f8f8c"/><rect x="42" y="52" width="740" height="420" rx="14" fill="#0a5f5d"/><rect x="30" y="38" width="740" height="420" rx="14" fill="#fff6e6"/><text x="56" y="92" font-size="28" font-weight="700" fill="#2b0f1e">Slow Kiln shop</text><path d="M56 118h482" stroke="#2b0f1e" stroke-width="3"/><rect x="56" y="150" width="150" height="190" fill="#f7a8c0"/><g transform="translate(131 238)"><path d="M-14-60h28v24c26 12 34 36 30 62-4 24-16 44-24 44h-40c-8 0-20-20-24-44-4-26 4-50 30-62z" fill="#2b4fc4"/><path d="M14-60v24c26 12 34 36 30 62-4 24-16 44-24 44H4c18-34 18-76-4-106v-24z" fill="#0003"/></g><text x="56" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Vase</text><text x="56" y="396" font-size="18" fill="#2b0f1e">RM 180</text><rect x="222" y="150" width="150" height="190" fill="#ffd84a"/><g transform="translate(297 238)"><path d="M-46-20h84c0 50-16 88-32 88h-24c-14 0-28-38-28-88z" fill="#ff5a3c"/><path d="M14-20h24c0 50-16 88-32 88H-8C10 48 16 18 14-20z" fill="#0003"/><path d="M38-8c34-4 28 44-8 40" stroke="#ff5a3c" stroke-width="10" fill="none"/></g><text x="222" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Cup</text><text x="222" y="396" font-size="18" fill="#2b0f1e">RM 65</text><rect x="388" y="150" width="150" height="190" fill="#bfe6df"/><g transform="translate(463 238)"><path d="M-58-6H58c0 44-26 74-40 74h-36c-14 0-40-30-40-74z" fill="#c8324e"/><path d="M28-6h30c0 44-26 74-40 74H-2C18 50 28 26 28-6z" fill="#0003"/><ellipse cx="0" cy="-6" rx="58" ry="12" fill="#0004"/></g><text x="388" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Bowl</text><text x="388" y="396" font-size="18" fill="#2b0f1e">RM 90</text><path d="M562 38h194a14 14 0 0 1 14 14v392a14 14 0 0 1-14 14H562z" fill="#2b0f1e"/><g fill="#fff6e6" font-size="19"><text x="586" y="92" font-size="26" font-weight="700">Basket</text><text x="586" y="150">1 Vase</text><text x="746" y="150" text-anchor="end">180</text><text x="586" y="186">2 Cups</text><text x="746" y="186" text-anchor="end">130</text><path d="M586 212h160" stroke="#fff6e6" stroke-width="2"/><text x="586" y="248" font-weight="700">Total</text><text x="746" y="248" text-anchor="end" font-weight="700">RM 310</text></g><rect x="586" y="376" width="160" height="54" rx="27" fill="#ff5a3c"/><text x="666" y="410" text-anchor="middle" font-size="21" font-weight="700" fill="#2b0f1e">Check out</text><path class="bob" d="M734 418l0 56 14-12 10 22 13-6-10-21 19-1z" fill="#fff" stroke="#2b0f1e" stroke-width="4" stroke-linejoin="round"/>`},
-{section:"Packaging and Merch",link:"https://monthofapriil-portfolio.my.canva.site/packaging",name:"Peel",type:"Tinned fruit range",info:"Three tins that stack into one long orchard. The labels run without a front, so the shelf always looks finished.",year:"2024",w:800,h:500,
-art:`<rect width="800" height="500" fill="#c8324e"/><rect y="390" width="800" height="110" fill="#8f1f38"/>
+{section:"Branding",name:"Rico",type:"Jitter motion template, shown as a sample",info:"A brand kit in motion. Type pairing, colour, photography and wordmark sit together on one moving board.",year:"2025",w:1920,h:1080,video:"branding.mp4",poster:"branding.jpg"},
+{section:"Social and Digital",link:"https://monthofapriil-portfolio.my.canva.site/social-media",name:"Social media posts",type:"Social media",info:"Post designs for food, pet care and home living brands.",year:"2026",w:1920,h:1080,video:"social.mp4",poster:"social.jpg"},
+{section:"E - Commerce",link:"https://monthofapriil-portfolio.my.canva.site/e-commerce",name:"Slow Kiln shop",type:"Online store",info:"A small shop with the basket always in view, so buying a cup never means leaving the shelf.",year:"2025",x:-44.5,w:889,h:500,
+art:`<rect x="-45" y="0" width="890" height="500" fill="#0f8f8c"/><rect width="800" height="500" fill="#0f8f8c"/><rect x="42" y="52" width="740" height="420" rx="14" fill="#0a5f5d"/><rect x="30" y="38" width="740" height="420" rx="14" fill="#fff6e6"/><text x="56" y="92" font-size="28" font-weight="700" fill="#2b0f1e">Slow Kiln shop</text><path d="M56 118h482" stroke="#2b0f1e" stroke-width="3"/><rect x="56" y="150" width="150" height="190" fill="#f7a8c0"/><g transform="translate(131 238)"><path d="M-14-60h28v24c26 12 34 36 30 62-4 24-16 44-24 44h-40c-8 0-20-20-24-44-4-26 4-50 30-62z" fill="#2b4fc4"/><path d="M14-60v24c26 12 34 36 30 62-4 24-16 44-24 44H4c18-34 18-76-4-106v-24z" fill="#0003"/></g><text x="56" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Vase</text><text x="56" y="396" font-size="18" fill="#2b0f1e">RM 180</text><rect x="222" y="150" width="150" height="190" fill="#ffd84a"/><g transform="translate(297 238)"><path d="M-46-20h84c0 50-16 88-32 88h-24c-14 0-28-38-28-88z" fill="#ff5a3c"/><path d="M14-20h24c0 50-16 88-32 88H-8C10 48 16 18 14-20z" fill="#0003"/><path d="M38-8c34-4 28 44-8 40" stroke="#ff5a3c" stroke-width="10" fill="none"/></g><text x="222" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Cup</text><text x="222" y="396" font-size="18" fill="#2b0f1e">RM 65</text><rect x="388" y="150" width="150" height="190" fill="#bfe6df"/><g transform="translate(463 238)"><path d="M-58-6H58c0 44-26 74-40 74h-36c-14 0-40-30-40-74z" fill="#c8324e"/><path d="M28-6h30c0 44-26 74-40 74H-2C18 50 28 26 28-6z" fill="#0003"/><ellipse cx="0" cy="-6" rx="58" ry="12" fill="#0004"/></g><text x="388" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Bowl</text><text x="388" y="396" font-size="18" fill="#2b0f1e">RM 90</text><path d="M562 38h194a14 14 0 0 1 14 14v392a14 14 0 0 1-14 14H562z" fill="#2b0f1e"/><g fill="#fff6e6" font-size="19"><text x="586" y="92" font-size="26" font-weight="700">Basket</text><text x="586" y="150">1 Vase</text><text x="746" y="150" text-anchor="end">180</text><text x="586" y="186">2 Cups</text><text x="746" y="186" text-anchor="end">130</text><path d="M586 212h160" stroke="#fff6e6" stroke-width="2"/><text x="586" y="248" font-weight="700">Total</text><text x="746" y="248" text-anchor="end" font-weight="700">RM 310</text></g><rect x="586" y="376" width="160" height="54" rx="27" fill="#ff5a3c"/><text x="666" y="410" text-anchor="middle" font-size="21" font-weight="700" fill="#2b0f1e">Check out</text><path class="bob" d="M734 418l0 56 14-12 10 22 13-6-10-21 19-1z" fill="#fff" stroke="#2b0f1e" stroke-width="4" stroke-linejoin="round"/>`},
+{section:"Packaging and Merch",link:"https://monthofapriil-portfolio.my.canva.site/packaging",name:"Peel",type:"Tinned fruit range",info:"Three tins that stack into one long orchard. The labels run without a front, so the shelf always looks finished.",year:"2024",x:-44.5,w:889,h:500,
+art:`<rect x="-45" y="0" width="890" height="500" fill="#c8324e"/><rect x="-45" y="390" width="890" height="110" fill="#8f1f38"/><rect width="800" height="500" fill="#c8324e"/><rect y="390" width="800" height="110" fill="#8f1f38"/>
 ${[[90,"#ffd84a","#e8a91c","#ff5a3c","Mango"],[310,"#fff3e0","#efcfae","#0f8f8c","Guava"],[530,"#f7a8c0","#e07d9d","#2b4fc4","Plum"]].map(([x,a,b,c,t])=>`<path d="M${x+20} 420l170 0 50 40H${x+60}z" fill="#651226"/><path d="M${x} 130v280a90 24 0 0 0 180 0V130z" fill="${a}"/><path d="M${x+130} 130v301a90 24 0 0 0 50-21V130z" fill="${b}"/><circle cx="${x+84}" cy="262" r="56" fill="${c}"/><path d="M${x+84} 206a56 56 0 0 1 0 112 74 74 0 0 0 0-112" fill="#0003"/><path d="M${x+84} 208q4-34 40-34-2 32-40 34" fill="#2b0f1e"/><path d="M${x+52} 244q6-18 22-22" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><text x="${x+84}" y="380" text-anchor="middle" font-size="36" font-weight="700" fill="#2b0f1e">${t}</text><path d="M${x} 126v16a90 24 0 0 0 180 0v-16z" fill="#a8a3ad"/><ellipse cx="${x+90}" cy="126" rx="90" ry="24" fill="#e9e5ec"/><ellipse cx="${x+90}" cy="126" rx="74" ry="17" fill="#c5bfca"/><ellipse cx="${x+104}" cy="124" rx="24" ry="7" fill="none" stroke="#e9e5ec" stroke-width="5"/>`).join('')}`},
-{section:"Illustration and Print",link:"https://monthofapriil-portfolio.my.canva.site/illustration",name:"Moth Hours",type:"Record sleeve",info:"Sleeve and label for a slow, quiet album. The wings print in two spot inks, with the overlap doing the work of a third.",year:"2025",w:800,h:500,
-art:`<rect width="800" height="500" fill="#0f8f8c"/><rect x="150" y="66" width="400" height="400" fill="#0a5f5d"/>
+{section:"Illustration and Print",link:"https://monthofapriil-portfolio.my.canva.site/illustration",name:"Moth Hours",type:"Record sleeve",info:"Sleeve and label for a slow, quiet album. The wings print in two spot inks, with the overlap doing the work of a third.",year:"2025",x:-44.5,w:889,h:500,
+art:`<rect x="-45" y="0" width="890" height="500" fill="#0f8f8c"/><rect width="800" height="500" fill="#0f8f8c"/><rect x="150" y="66" width="400" height="400" fill="#0a5f5d"/>
 <g class="spin"><circle cx="530" cy="250" r="184" fill="#1a1020"/><g fill="none" stroke="#3a2740" stroke-width="3"><circle cx="530" cy="250" r="164"/><circle cx="530" cy="250" r="142"/><circle cx="530" cy="250" r="120"/><circle cx="530" cy="250" r="98"/></g><circle cx="530" cy="250" r="64" fill="#ff5a3c"/><path d="M530 186a64 64 0 0 1 64 64h-64z" fill="#ffd84a"/><circle cx="530" cy="250" r="8" fill="#0f8f8c"/></g>
 <rect x="130" y="50" width="400" height="400" fill="#f7a8c0"/><circle cx="330" cy="170" r="84" fill="#fff3e0"/>
 <path d="M322 220C250 100 160 130 150 180s60 120 172 90z" fill="#c8324e"/><path d="M338 220c72-120 162-90 172-40s-60 120-172 90z" fill="#a02040"/><path d="M322 262c-90 0-130 50-110 100s90 20 110-60z" fill="#ff5a3c"/><path d="M338 262c90 0 130 50 110 100s-90 20-110-60z" fill="#d93a26"/>
 <g fill="#2b0f1e"><circle cx="222" cy="196" r="20"/><circle cx="438" cy="196" r="20"/><ellipse cx="330" cy="274" rx="17" ry="76"/></g><g fill="#ffd84a"><circle cx="222" cy="196" r="8"/><circle cx="438" cy="196" r="8"/><path d="M314 262h32v8h-32zM315 286h30v8h-30zM318 310h24v8h-24z"/></g><path d="M324 204q-10-50-44-56M336 204q10-50 44-56" stroke="#2b0f1e" stroke-width="6" fill="none" stroke-linecap="round"/><text x="150" y="430" font-size="26" font-weight="700" fill="#2b0f1e">Moth Hours</text>`},
-{section:"Campaigns and Events",link:"https://monthofapriil-portfolio.my.canva.site/campaign",name:"Pasar Lampu",type:"Night market campaign",info:"Identity and posters for a street market that only opens after dark. Every stall gets its own lantern colour, so the poster doubles as a map.",year:"2026",w:480,h:600,
-art:`<rect width="480" height="600" fill="#2a2a86"/><circle cx="370" cy="110" r="52" fill="#ffe6a3"/><path d="M0 330l70-60 60 40 90-90 80 80 70-50 110 90v260H0z" fill="#20206b"/><path d="M0 70Q240 190 480 60" stroke="#f7a8c0" stroke-width="4" fill="none"/>
+{section:"Campaigns and Events",link:"https://monthofapriil-portfolio.my.canva.site/campaign",name:"Pasar Lampu",type:"Night market campaign",info:"Identity and posters for a street market that only opens after dark. Every stall gets its own lantern colour, so the poster doubles as a map.",year:"2026",w:1920,h:1080,
+art:`<rect width="1920" height="1080" fill="#f7a8c0"/>${[54,672,1290].map(x=>`<rect x="${x+14}" y="194" width="576" height="720" fill="#c96f8c"/><g transform="translate(${x} 180) scale(1.2)"><rect width="480" height="600" fill="#2a2a86"/><circle cx="370" cy="110" r="52" fill="#ffe6a3"/><path d="M0 330l70-60 60 40 90-90 80 80 70-50 110 90v260H0z" fill="#20206b"/><path d="M0 70Q240 190 480 60" stroke="#f7a8c0" stroke-width="4" fill="none"/>
 ${[[60,96,"#ff5a3c"],[150,122,"#ffd84a"],[245,128,"#f7a8c0"],[340,114,"#3fc7b4"],[425,82,"#ff5a3c"]].map(([x,y,c])=>`<g class="sway"><path d="M${x} ${y}v24" stroke="#f7a8c0" stroke-width="3"/><ellipse cx="${x}" cy="${y+58}" rx="30" ry="36" fill="${c}"/><path d="M${x} ${y+22}a30 36 0 0 1 0 72 46 60 0 0 0 0-72" fill="#0002"/><rect x="${x-14}" y="${y+18}" width="28" height="8" fill="#17174f"/><rect x="${x-14}" y="${y+90}" width="28" height="8" fill="#17174f"/></g>`).join('')}
 ${[[20,"#ff5a3c"],[172,"#ffd84a"],[324,"#3fc7b4"]].map(([x,c])=>`<rect x="${x+8}" y="350" width="120" height="150" fill="#ffe6a3"/><rect x="${x+8}" y="430" width="120" height="70" fill="#8d2f56"/><circle cx="${x+68}" cy="396" r="18" fill="#2b0f1e"/><path d="M${x+38} 432q30-34 60 0z" fill="#2b0f1e"/><path d="M${x} 350l14-40h108l14 40z" fill="${c}"/>${[0,1,2,3].map(i=>`<path d="M${x+i*34} 350h34a17 17 0 0 1-34 0" fill="${i%2?'#fff3e0':c}"/>`).join('')}`).join('')}
-<rect y="500" width="480" height="100" fill="#ff5a3c"/><text x="240" y="566" text-anchor="middle" font-size="50" font-weight="700" fill="#fff3e0" textLength="420">PASAR LAMPU</text>`},
-{section:"Motion and Video",link:"https://monthofapriil-portfolio.my.canva.site/video",name:"The Long Way Home",type:"Looping short",info:"A twelve-second loop about taking the hill road for no reason. Drawn and animated over one weekend.",year:"2024",w:800,h:500,
+<rect y="500" width="480" height="100" fill="#ff5a3c"/><text x="240" y="566" text-anchor="middle" font-size="50" font-weight="700" fill="#fff3e0" textLength="420">PASAR LAMPU</text></g>`).join("")}`},
+{section:"Motion and Video",link:"https://monthofapriil-portfolio.my.canva.site/video",name:"The Long Way Home",type:"Looping short",info:"A twelve-second loop about taking the hill road for no reason. Drawn and animated over one weekend.",year:"2024",y:25,w:800,h:450,
 art:`<rect width="800" height="500" fill="#ffc7a8"/><circle cx="560" cy="210" r="110" fill="#ff5a3c"/><path d="M0 290q100-90 200 0t200 0 200 0 200 0v210H0z" fill="#e07d9d"/><clipPath id="cv"><rect width="800" height="500"/></clipPath><g clip-path="url(#cv)"><g class="drift"><path d="M0 350${'q50-60 100 0t100 0'.repeat(5)}V500H0z" fill="#a02040"/></g><rect y="416" width="800" height="84" fill="#5a1c48"/><g class="drift" style="animation-duration:1.6s"><path d="M0 460h1000" stroke="#ffd84a" stroke-width="7" stroke-dasharray="60 40"/></g></g>
 ${[290,470].map(x=>`<g class="spin" style="animation-duration:1.6s"><circle cx="${x}" cy="370" r="58" fill="none" stroke="#1a1020" stroke-width="9"/><path d="M${x-54} 370h108M${x} 316v108M${x-38} 332l76 76M${x+38} 332l-76 76" stroke="#fff3e0" stroke-width="2.5"/></g>`).join('')}
 <path d="M290 370l50-96h104l-66 96zM340 274l38 96M470 370l-34-126h28" stroke="#2b4fc4" stroke-width="10" fill="none" stroke-linejoin="round"/><path d="M318 258h46" stroke="#1a1020" stroke-width="12" stroke-linecap="round"/>
-<path d="M342 252l54 44-14 68h26" stroke="#1f2d78" stroke-width="25" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M340 256c-10-60 20-94 60-104l22 30c-24 20-34 44-34 74z" fill="#ffd84a"/><path d="M400 180l34 46 24 16" stroke="#e8a91c" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="424" cy="136" r="26" fill="#a9623f"/><path d="M394 132c0-44 60-46 62-6z" fill="#0f8f8c"/><path d="M400 158q-50-10-84 14 40-6 80 6z" fill="#ff5a3c"/><circle cx="60" cy="56" r="34" fill="#2b0f1e"/><path d="M50 38l30 18-30 18z" fill="#fff3e0"/><text x="108" y="64" font-size="24" font-weight="700" fill="#2b0f1e">0:12</text>`},
-{section:"Web and UI/UX",name:"House of Stairs",type:"Guesthouse website",info:"A booking site for a small house that is mostly stairs. The building turns the page into a climb.",year:"2024",w:800,h:500,
-art:`<rect width="800" height="500" fill="#2b4fc4"/><rect x="62" y="44" width="700" height="430" rx="16" fill="#1d3794"/><rect x="50" y="30" width="700" height="430" rx="16" fill="#fff3e0"/><circle cx="78" cy="54" r="8" fill="#ff5a3c"/><circle cx="102" cy="54" r="8" fill="#ffd84a"/><circle cx="126" cy="54" r="8" fill="#0f8f8c"/><rect x="156" y="42" width="560" height="24" rx="12" fill="#efd6bd"/><clipPath id="wc"><path d="M50 78h700v366a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16z"/></clipPath><g clip-path="url(#wc)"><rect x="50" y="78" width="700" height="382" fill="#ffb199"/><g transform="translate(196 72) scale(.8)"><rect width="800" height="500" fill="#ffb199"/><circle cx="620" cy="130" r="64" fill="#fff3e0"/><path d="M400 480L90 330l310-150 310 150z" fill="#e8745a"/>
+<path d="M342 252l54 44-14 68h26" stroke="#1f2d78" stroke-width="25" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M340 256c-10-60 20-94 60-104l22 30c-24 20-34 44-34 74z" fill="#ffd84a"/><path d="M400 180l34 46 24 16" stroke="#e8a91c" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="424" cy="136" r="26" fill="#a9623f"/><path d="M394 132c0-44 60-46 62-6z" fill="#0f8f8c"/><path d="M400 158q-50-10-84 14 40-6 80 6z" fill="#ff5a3c"/><circle cx="66" cy="84" r="34" fill="#2b0f1e"/><path d="M56 66l30 18-30 18z" fill="#fff3e0"/><text x="114" y="92" font-size="24" font-weight="700" fill="#2b0f1e">0:12</text>`},
+{section:"Web and UI/UX",name:"House of Stairs",type:"Guesthouse website",info:"A booking site for a small house that is mostly stairs. The building turns the page into a climb.",year:"2024",x:-44.5,w:889,h:500,
+art:`<rect x="-45" y="0" width="890" height="500" fill="#2b4fc4"/><rect width="800" height="500" fill="#2b4fc4"/><rect x="62" y="44" width="700" height="430" rx="16" fill="#1d3794"/><rect x="50" y="30" width="700" height="430" rx="16" fill="#fff3e0"/><circle cx="78" cy="54" r="8" fill="#ff5a3c"/><circle cx="102" cy="54" r="8" fill="#ffd84a"/><circle cx="126" cy="54" r="8" fill="#0f8f8c"/><rect x="156" y="42" width="560" height="24" rx="12" fill="#efd6bd"/><clipPath id="wc"><path d="M50 78h700v366a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16z"/></clipPath><g clip-path="url(#wc)"><rect x="50" y="78" width="700" height="382" fill="#ffb199"/><g transform="translate(196 72) scale(.8)"><rect width="800" height="500" fill="#ffb199"/><circle cx="620" cy="130" r="64" fill="#fff3e0"/><path d="M400 480L90 330l310-150 310 150z" fill="#e8745a"/>
 <path d="M240 330l160 78V218l-160-78z" fill="#fff3e0"/><path d="M400 408l160-78V140l-160 78z" fill="#c8324e"/><path d="M240 140l160-78 160 78-160 78z" fill="#ffd84a"/><path d="M300 140l100-49 100 49-100 49z" fill="#c98f00"/><path d="M322 151l78-38 78 38-78 38z" fill="#2b0f1e"/>
 <path d="M280 350v-80q22-24 44 22v80z" fill="#2b4fc4"/><path d="M345 240l34 17v44l-34-17z" fill="#2b4fc4"/><path d="M430 262l34-17v44l-34 17z" fill="#ffd84a"/><path d="M500 228l34-17v44l-34 17z" fill="#ffd84a"/>
 ${[0,1,2,3,4,5].map(i=>{const x=400+i*27,y=408-i*13,h=(i+1)*17;return `<path d="M${x} ${y-h}l27-13 44 22-27 13z" fill="#f7a8c0"/><path d="M${x} ${y-h}l44 22v${h}l-44-22z" fill="#fff3e0"/><path d="M${x+44} ${y-h+22}l27-13v${h}l-27 13z" fill="#a02040"/>`}).reverse().join('')}
@@ -195,19 +230,22 @@ ${[0,1,2,3,4,5].map(i=>{const x=400+i*27,y=408-i*13,h=(i+1)*17;return `<path d="
 ];
 const $=s=>document.querySelector(s),stage=$('#stage'),rail=$('#rail'),bio=$('#in'),grip=$('#grip'),pop=$('#pop'),tip=$('#tip'),box=$('#box'),intro=document.createElement('div');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const size=i=>i?`0 0 ${work[i-1].w} ${work[i-1].h}`:'0 0 640 520';
+const size=i=>{const p=work[i-1];return p?`${p.x||0} ${p.y||0} ${p.w} ${p.h}`:'-142 0 924 520'};
 const use=i=>`<svg viewBox="${size(i)}" aria-hidden="true">${work[i-1]?.video?`<image href="${work[i-1].poster}" width="100%" height="100%"/>`:`<use href="#a${i}"/>`}</svg>`;
 const film=p=>`<video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="metadata"></video>`;
-stage.insertAdjacentHTML('beforeend',work.map((p,i)=>`<section data-i="${i+1}"><button class="art" type="button" aria-label="View ${p.name} full screen">${p.video?film(p):`<svg viewBox="0 0 ${p.w} ${p.h}"><g id="a${i+1}">${p.art}</g></svg>`}</button><div class="cap"><h2>${p.section}</h2><a class="all" href="${p.link||all}" target="_blank" rel="noopener">View All Projects</a><p class="nm">©2027</p></div></section>`).join(''));
+stage.insertAdjacentHTML('beforeend',work.map((p,i)=>`<section data-i="${i+1}"><button class="art" type="button" aria-label="View ${p.name} full screen">${p.video?film(p):`<svg viewBox="${size(i+1)}"><g id="a${i+1}">${p.art}</g></svg>`}</button><div class="cap"><h2>${p.section}</h2><a class="all" href="${p.link||all}" target="_blank" rel="noopener">View All Projects</a><p class="nm">©2027</p></div></section>`).join(''));
 rail.innerHTML=[0,...work].map((p,i)=>`<button type="button" aria-label="${p?p.section:'Introduction'}">${use(i)}</button>`).join('');
 $('#idx').innerHTML=['Introduction',...work.map(p=>p.section)].map(n=>`<button type="button">${n}</button>`).join('');const idx=[...$('#idx').children];
 const secs=[...stage.children],thumbs=[...rail.children];let now=0;
 const go=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView({behavior:calm?'auto':'smooth'});
-/* Only the film on screen plays */
-const roll=()=>secs.forEach((s,k)=>{const v=s.querySelector('video');if(v)k===now&&!calm&&!box.open?v.play().catch(()=>{}):v.pause()});
-const mark=i=>{now=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[thumbs,idx].forEach(l=>l.forEach((t,k)=>k===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')));roll()};
+/* Films play only while they are on screen */
+const films=[...stage.querySelectorAll('video')];
+const roll=()=>films.forEach(v=>v.seen&&!calm&&!box.open?v.play().catch(()=>{}):v.pause());
+const watch=new IntersectionObserver(es=>{es.forEach(e=>e.target.seen=e.isIntersecting);roll()},{root:stage,threshold:.35});
+films.forEach(v=>watch.observe(v));
+const mark=i=>{now=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[thumbs,idx].forEach(l=>l.forEach((t,k)=>k===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')))};
 mark(0);
-const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(+e.target.dataset.i)}),{root:stage,threshold:.55});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(+e.target.dataset.i)}),{root:stage,rootMargin:innerWidth>700?'-49% 0px -49% 0px':'-20% 0px -79% 0px'});
 secs.forEach(s=>seen.observe(s));
 thumbs.forEach((t,i)=>{t.onclick=()=>go(i);t.onmouseenter=()=>{const b=t.getBoundingClientRect();tip.textContent=t.getAttribute("aria-label");tip.style.top=b.top+b.height/2+'px';tip.style.display='block'};t.onmouseleave=()=>tip.style.display='none'});
 idx.forEach((t,i)=>t.onclick=()=>{if(innerWidth<1000)open(false);go(i)});
