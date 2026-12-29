@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>April portfolio</title>
-<meta name="claude:search" content="A designer's portfolio site with fourteen project pages. A large light headline and a collage of work lead into tall project cards in two columns; each card opens its own page with a wide picture, project details, images on coloured panels and a link to the next project. Then a white wall of brand logos, an about section, a contact footer. Light grotesque lettering in black, white and stone.">
+<meta name="claude:search" content="A designer's portfolio site. A glossy braided 3D character opens the page, centred on black, blinking and chewing. Scrolling blows her pink bubblegum until it fills the screen and pops to reveal the work page: a heading, filters and tall project cards. Fourteen project pages, a wall of brand logos, an about section and contact links follow.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&display=swap">
 <style>
 :root{color-scheme:dark;--stone:#a9a498;--coral:#e2745c;--dim:#8c8c8c;--gut:max(20px,3vw)}
@@ -35,28 +35,53 @@ header>*{pointer-events:auto;min-height:44px;display:flex;align-items:center}
 <header><a href="#top">April Portfolio</a><button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
 
 <style>
-#top{padding-top:clamp(150px,20vw,280px);padding-bottom:clamp(36px,4.5vw,64px)}
 h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-width:22ch;text-wrap:balance}
 #show{padding:0}
-#desk{position:relative;aspect-ratio:2/1;max-height:92vh;width:100%;overflow:hidden;background:var(--coral)}
+#desk{position:relative;aspect-ratio:2/1;max-height:92vh;width:100%;overflow:hidden;background:#000}
+#gum{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;outline-offset:-4px}
+#desk #gum:is(img){left:0;top:0;aspect-ratio:auto}
 #desk img{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:5/6;object-fit:cover;will-change:transform}
 @media(max-width:700px){#desk{aspect-ratio:4/5}#desk img{left:var(--mx);top:var(--my);width:var(--mw)}}
-#intro .big{max-width:27ch;margin-bottom:32px}
+
+/* bubblegum transition: the hero stays put while you scroll, and Work waits underneath it */
+#desk #gum{z-index:1;opacity:0;transition:opacity .5s}#desk #gum.in,#desk img#gum{opacity:1}
+#shy{display:none}
+.gs #shy{--half:min(33.6svh,48.6vw);--f:min(10.4vw,30svh,(50vw - var(--gut) - 21.8svh)/3.35);display:block;position:absolute;inset:0;pointer-events:none}
+#shy .tag{position:absolute;left:50%;top:8svh;translate:-50% 0;margin:0;padding:3px 14px;font-size:14px;line-height:1.4}
+#shy p{position:absolute;left:var(--gut);right:var(--gut);top:50%;translate:0 -50%;font-size:var(--f);font-weight:500;line-height:.98;letter-spacing:-.03em;white-space:nowrap}
+#shy .row{display:grid;grid-template-columns:1fr 1fr;column-gap:43.5svh}#shy .l{justify-self:end}#shy .r{justify-self:start}
+#shy .l,#shy .r{display:inline-flex;align-items:center;will-change:transform}
+#shy .arr{width:.72em;margin-right:.07em}#shy .chat{width:.86em;margin-left:.05em}
+@media(max-aspect-ratio:9/10){.gs #shy{--f:min(16.5vw,(50svh - var(--half) - 60px)/1.6)}#shy p{top:auto;bottom:calc(50% + var(--half) - .3em);translate:none}#shy .row{display:flex;justify-content:center;gap:.24em}#shy .arr{width:.6em}#shy .chat{width:.78em}#shy .tag{top:auto;bottom:calc(50% + var(--half) - .3*var(--f) + 2*var(--f) + 10px)}}
+@media(max-aspect-ratio:9/10) and (max-height:700px){#shy .tag{display:none}}
+.gs #desk.popped #shy{visibility:hidden}
+#cube{position:absolute;left:calc(50% + min(19vw,31svh));top:11svh;width:clamp(96px,19svh,190px)}
+#desk #cube img{position:static;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;animation:drift 7s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(-7%) rotate(-7deg)}50%{transform:translateY(8%) rotate(6deg)}}
+.gs #desk.popped #cube{visibility:hidden}
+@media(max-aspect-ratio:9/10){#cube{left:68%;top:78svh;width:min(24vw,17svh)}}
+#home.solo>:not(#work){display:none!important}
+.gs{--run:230svh;--hold:45svh}
+.gs #show{position:relative;z-index:2;height:calc(100svh + var(--run) + var(--hold));pointer-events:none}
+.gs #desk{position:sticky;top:0;height:100svh;max-height:none;aspect-ratio:auto}
+.gs #desk.popped{background:none}.gs #desk.popped [data-k]{visibility:hidden}.gs #desk.gone{visibility:hidden}
+.gs #home:not(.solo) #work{position:relative;z-index:1;margin-top:calc(-100svh - var(--hold))}
+.gs #home:not(.solo) #work .lead::after{content:"";display:block;height:var(--hold)}
+.gs #home:not(.solo) #work .intro{position:sticky;top:0}
+.gs #home:not(.solo) #work .lead+section{position:relative;z-index:1}
+#work h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}#work h1 .w>span{display:inline-block;transform-origin:0 100%}
+@media(max-width:700px){.gs{--run:190svh}}
+@media(prefers-reduced-motion:reduce){#desk #gum{opacity:1}}
 </style>
 <main id="home">
-<section id="top"><div class="in"><h1>I design thoughtful visual experiences across branding, digital, e&#8209;commerce and exhibitions.</h1></div></section>
-<section id="show" aria-label="Selected pieces"><div id="desk">
-<img src="tce-totes.jpg" alt="" data-k=".05" style="--x:3%;--y:12%;--w:19%;--mx:-8%;--my:6%;--mw:44%">
-<img src="vespa.jpg" alt="" data-k=".12" style="--x:79%;--y:8%;--w:18%;--mx:62%;--my:3%;--mw:46%">
-<img src="merit-kitchen.jpg" alt="" data-k="-.08" style="--x:17%;--y:40%;--w:23%;--mx:-4%;--my:56%;--mw:50%">
-<img src="one-motor.jpg" alt="" data-k="-.05" style="--x:61%;--y:36%;--w:22%;--mx:52%;--my:50%;--mw:54%">
-<img src="cosyoung.jpg" alt="" data-k=".02" style="--x:36%;--y:9%;--w:29%;--mx:22%;--my:20%;--mw:56%">
+<section id="show" aria-label="Hello"><div id="desk">
+<div id="shy"><span class="tag">SAY HI</span><p aria-label="No need to be shy."><span class="row" aria-hidden="true"><span class="l"><svg class="arr" viewBox="0 0 76 34" fill="none" stroke="currentColor" stroke-width="5.4"><path d="M0 17h72M57 2l15 15-15 15"/></svg>NO</span> <span class="r">NEED<svg class="chat" viewBox="0 0 96 100" fill="none" stroke="currentColor" stroke-width="8"><path d="M57 81.500C54 82.500 51 83 47.500 83 23 83 5 66 5 44.500S23 5 47.500 5 91 22 91 46c0 21-15 36-34 47z"/><path stroke="none" fill="currentColor" d="M25 40h9v9h-9zM43.500 40h9v9h-9zM62 40h9v9h-9z"/></svg></span></span><span class="row" aria-hidden="true"><span class="l">TO BE</span> <span class="r">SHY.</span></span></p></div>
+<div id="cube"><img src="cube.webp" alt="" width="640" height="640"></div>
+<canvas id="gum" tabindex="0" role="img" aria-label="Glossy character with four braids who looks towards your cursor and blows a bubblegum bubble as you scroll"></canvas>
 </div></section>
-<section id="intro"><div class="in"><p class="big">Senior Creative Designer in Selangor, Malaysia. I turn ideas into clear, good&#8209;looking designs, with experience across agency, e&#8209;commerce, tech and exhibition work.</p><a class="pill" href="#work">See my work</a></div></section>
+
 
 <style>
-#picks{padding-top:0}
-#picks .in{border-top:1px solid #3a3a3a;padding-top:clamp(40px,5.8vw,88px)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,80px) clamp(16px,1.6vw,28px)}
 .cards a{display:block}
 .pic{aspect-ratio:5/6;overflow:hidden;background:#222}
@@ -67,12 +92,26 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 .cards h2{margin-top:clamp(16px,1.8vw,28px)}
 .cards p{color:var(--dim);text-wrap:pretty}
 .tag{display:inline-block;margin-top:16px;padding:3px 18px;border:1px solid;border-radius:99px;font-size:14px;letter-spacing:0}
-#more{margin-top:clamp(56px,7vw,110px);font-size:clamp(21px,2.1vw,34px);line-height:1.25;letter-spacing:-.025em}
-#more a{color:#b9b4a8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}#more a:hover{color:#fff}
 @media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="picks" aria-label="Selected work"><div class="in"><div id="grid" class="cards"></div>
-<p id="more">There’s plenty more where that came from. <a href="#work">See all my work</a></p></div></section>
+<style>
+#work{background:#000;color:#fff}
+#work .intro{padding-top:clamp(150px,20vw,280px);padding-bottom:0}
+#work h1{font-size:clamp(32px,4.1vw,64px);line-height:1.2;max-width:25ch;outline:0}
+#sift{display:flex;align-items:baseline;gap:14px 40px;margin-top:clamp(44px,7vw,112px);border-top:1px solid #3a3a3a;padding-top:clamp(24px,3vw,44px)}
+#kinds{display:flex;flex-wrap:wrap;gap:0 8px}
+#kinds button{min-height:44px;font-size:14px;letter-spacing:0}
+#kinds button{display:inline-flex;align-items:center;position:relative;padding:0 17px;isolation:isolate}
+#kinds button::before{content:"";position:absolute;z-index:-1;inset:9px 0;border:1px solid #fff;border-radius:99px;transition:background .2s}
+#kinds button:hover::before{background:#2c2c2c}#kinds [aria-pressed=true]{color:#000}#kinds [aria-pressed=true]::before{background:#fff!important}
+#every{align-content:start;min-height:70vh}
+#all{display:block;margin:clamp(48px,6vw,96px) auto 0;min-height:44px;padding:0 20px;font-size:20px}#all:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(max-width:700px){#sift{flex-direction:column}}
+</style>
+<div id="work"><div class="lead"><section class="intro"><div class="in"><h1 tabindex="-1">From first sketch to final file. Logos, packs, posts and booths, made to be noticed and easy to like.</h1>
+<div id="sift"><h2 class="lab">Filter</h2><div id="kinds" role="group" aria-label="Filter projects"></div></div></div></section></div>
+<section><div class="in"><div id="every" class="cards" aria-live="off"></div><button id="all" type="button">Show More</button></div></section></div>
+
 
 <style>
 #brands{background:#fff;color:#000}
@@ -93,7 +132,17 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 @media(max-width:700px){#about .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="about"><div class="in"><canvas id="stage" tabindex="0" role="img" aria-label="Glossy character with four braids who looks towards your cursor"></canvas>
-<div><p class="lab">My story</p><h2 class="big">Curious by nature, inspired by travel.</h2><p>I’m April. I enjoy turning ideas into designs that are clear and good to look at, and I’m always keen to learn new tools and skills. Outside work, I love to travel and find fresh inspiration along the way.</p><div class="btns"><a class="pill write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">Get in touch</a><a class="pill" href="https://drive.google.com/file/d/1436tEUpgBb-ibmDBSFOfcMTMloBclfAQ/view" target="_blank" rel="noopener">Resume</a><a class="pill" href="#work">Work</a></div></div></div></section>
+<div><p class="lab">My story</p><h2 class="big">Curious by nature,<br>inspired by travel.</h2><p>I’m April. I enjoy turning ideas into designs that are clear and good to look at, and I’m always keen to learn new tools and skills. Outside work, I love to travel and find fresh inspiration along the way.</p><div class="btns"><a class="pill write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">Get in Touch</a><a class="pill" href="https://drive.google.com/file/d/1436tEUpgBb-ibmDBSFOfcMTMloBclfAQ/view" target="_blank" rel="noopener">Resume</a><a class="pill" href="#work">Work</a></div></div></div></section>
+
+<style>
+#connect{padding-top:0}
+#connect .in{border-top:1px solid #3a3a3a;padding-top:clamp(48px,6vw,96px)}
+#connect h2{font-size:clamp(34px,6.2vw,88px);line-height:1.05;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:clamp(28px,4vw,64px)}
+#connect ul{display:flex;flex-wrap:wrap;gap:8px clamp(28px,4vw,64px)}
+#connect a{display:flex;align-items:center;min-height:44px;font-size:clamp(16px,1.3vw,20px)}
+#connect a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+</style>
+<section id="connect"><div class="in"><h2>Connect with me</h2><ul><li><a class="write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">4.pufool@gmail.com</a></li><li><a href="https://www.instagram.com/aapril.enriquez/" target="_blank" rel="noopener">INSTAGRAM</a></li></ul></div></section>
 
 </main>
 
@@ -129,24 +178,8 @@ body:has(#case:not([hidden])) header{mix-blend-mode:normal}
 #case .next svg{flex:none;width:clamp(28px,3.6vw,54px);transition:transform .25s}#case .next:hover svg{transform:translateX(8px)}
 @media(max-width:700px){#case .row.four .in{grid-template-columns:repeat(2,minmax(0,1fr))}#case .did .in{grid-template-columns:minmax(0,1fr)}#case .did a{order:2}#case .hero{height:75vw}#case .hero.fit{padding-top:76px}}
 </style>
-<style>
-#work{background:#fff;color:#000}
-#work .intro{padding-top:clamp(150px,20vw,280px);padding-bottom:0}
-#work h1{font-size:clamp(32px,4.1vw,64px);line-height:1.2;max-width:25ch;outline:0}
-#sift{display:flex;align-items:baseline;gap:14px 40px;margin-top:clamp(44px,7vw,112px);border-top:1px solid #000;padding-top:clamp(24px,3vw,44px)}
-#kinds{display:flex;flex-wrap:wrap;gap:0 8px}
-#kinds button{min-height:44px;font-size:14px;letter-spacing:0}
-#kinds button{display:inline-flex;align-items:center;position:relative;padding:0 17px;isolation:isolate}
-#kinds button::before{content:"";position:absolute;z-index:-1;inset:9px 0;border:1px solid #000;border-radius:99px;transition:background .2s}
-#kinds button:hover::before{background:#ececec}#kinds [aria-pressed=true]{color:#fff}#kinds [aria-pressed=true]::before{background:#000!important}
-#work .cards p{color:#666}
-#every{align-content:start;min-height:70vh}
-#all{display:block;margin:clamp(48px,6vw,96px) auto 0;min-height:44px;padding:0 20px;font-size:20px}#all:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-@media(max-width:700px){#sift{flex-direction:column}}
-</style>
-<main id="work" hidden><section class="intro"><div class="in"><h1 tabindex="-1">From first sketch to final file. Logos, packs, posts and booths, made to be noticed and easy to like.</h1>
-<div id="sift"><h2 class="lab">Filter</h2><div id="kinds" role="group" aria-label="Filter projects"></div></div></div></section>
-<section><div class="in"><div id="every" class="cards" aria-live="off"></div><button id="all" type="button">Show More</button></div></section></main>
+
+
 <main id="case" hidden></main>
 
 <style>
@@ -167,7 +200,7 @@ footer .low{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40
 </style>
 <div id="dimmer"></div>
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><button id="shut" type="button">Close</button>
-<nav><a href="#work">Work</a><a href="#brands">Brands</a><a href="#about">About</a><a class="write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">Contact</a></nav>
+<nav><a href="#work">Work</a><a href="#brands">Brands</a><a href="#about">About</a><a href="#connect">Contact</a></nav>
 <p>Selangor, Malaysia</p></div>
 
 <script>
@@ -205,7 +238,6 @@ const work=[
  blocks:[['text','Sampling booths for Hivetown, one for outdoor events and one for indoors. The same bee, honeycomb and yellow run through the tent, counter, coolers, banners and flag.'],['panel','hb-in','#f0e8d3']],did:['Booth design','Banners and flags','Event visuals']}];
 const $=s=>document.querySelector(s),arrow='<svg viewBox="0 0 26 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 8h25M18 1l7 7-7 7"/></svg>';
 const card=(p,i)=>`<a href="#${p.id}"><div class="pic"><img src="${p.id}.jpg" alt="" width="900" height="1080" ${i>1?'loading="lazy"':''}></div><h2>${p.name}</h2><p>${p.line}</p>${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</a>`;
-$('#grid').innerHTML=work.slice(0,6).map(card).join('');
 /* Work page: filter buttons, eight projects first, then Show More */
 const kinds=['All','Branding','Social','E - Commerce','Packaging and Merch','Illustration','Campaigns and Events','Video'];let kind='All',all=false;
 $('#kinds').innerHTML=kinds.map(k=>`<button type="button">${k}</button>`).join('');
@@ -222,7 +254,7 @@ shade=c=>dark(c)?'data-dark':'';
 return `<section class="hero${bg?' fit':''}" ${light?'':'data-dark'} style="background:${bg||'#ddd'}"><img src="${h}.jpg" alt="${alt}"></section>
 <section class="head"><div class="in"><span class="tag">${p.type}</span><h1 tabindex="-1">${p.title}</h1><dl><div><dt>Type</dt><dd>${p.type}</dd></div><div><dt>Client</dt><dd>${p.name.replace(' on tour','')}</dd></div><div><dt>Design</dt><dd>April</dd></div></dl></div></section>`+
 p.blocks.map(([k,a,...r])=>k=='text'?`<section class="text"><div class="in"><p class="big">${a}</p></div></section>`:k=='full'?`<section class="full">${img(a)}</section>`:k=='panel'?`<section class="panel" ${shade(r[0])} style="background:${r[0]}">${img(a)}</section>`:`<section class="row ${r.length>3?'four':''}" style="--n:${r.length};--r:${a}"><div class="in">${r.map(img).join('')}</div></section>`).join('')+
-`<section class="did"><div class="in"><a class="write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">Get in touch</a><div><h2>What I did on this project...</h2><ul>${p.did.map(d=>`<li>${d}</li>`).join('')}</ul></div></div></section>
+`<section class="did"><div class="in"><a class="write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">Get in Touch</a><div><h2>What I did on this project...</h2><ul>${p.did.map(d=>`<li>${d}</li>`).join('')}</ul></div></div></section>
 <a class="next" href="#${next.id}"><div class="in"><span>Next project: ${next.name}</span>${arrow}</div></a>`};
 
 const menu=v=>{document.body.classList.toggle('on',v);$('#open').setAttribute('aria-expanded',v);(v?$('#shut'):$('#open')).focus({preventScroll:true})};
@@ -233,34 +265,38 @@ if(e.key==='Tab'){const f=[...document.querySelectorAll('#menu button,#menu a')]
 
 /* The name and menu turn black over light sections */
 const top=$('header'),tint=()=>{const el=[...document.querySelectorAll('#home:not([hidden]) section,#case:not([hidden])>*,footer')].find(e=>{const b=e.getBoundingClientRect();return b.top<=44&&b.bottom>44});
-top.classList.toggle('ink',!!el&&(el.closest('#case')?!el.hasAttribute('data-dark'):['show','brands'].includes(el.id)))};
-addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);
+top.classList.toggle('ink',!!el&&(el.closest('#case')?!el.hasAttribute('data-dark'):el.id==='brands'||(el.id==='show'&&'pink' in document.documentElement.dataset)))};
+addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);addEventListener('pink',tint);
+
+/* The bubble transition needs motion and WebGL; without them the page is simply still */
+{const c=document.createElement('canvas');if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&c.getContext('webgl'))document.documentElement.classList.add('gs')}
 
 /* Three views share one address: the home page, #work, and #project-name. Back returns to where you were */
-const view={home:$('#home'),work:$('#work'),case:$('#case')},spot={home:0,work:0};let on='home',now='',byClick=false;
+const view={home:$('#home'),case:$('#case')},spot={home:0,work:0};let on='home',now='',byClick=false;
 document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))byClick=true;
 /* phones and tablets use their own mail app */
 const w=e.target.closest('a.write');if(w&&matchMedia('(pointer:coarse)').matches){w.href='mailto:4.pufool@gmail.com';w.removeAttribute('target')}});
 addEventListener('scroll',()=>{if(on in spot&&!moving)spot[on]=scrollY},{passive:true});
 let moving=false;
 const jump=y=>scrollTo({top:y,behavior:'instant'});
-const show=v=>{on=v;for(const k in view)view[k].hidden=k!==v};
+const show=v=>{on=v;view.case.hidden=v!=='case';view.home.hidden=v==='case';view.home.classList.toggle('solo',v==='work')};
 const route=first=>{const id=location.hash.slice(1),p=work.find(w=>w.id===id),click=byClick||first;byClick=false;
 if(id==='contact'&&!first)return tint();
 const to=p?'case':id==='work'?'work':'home',same=to===on&&(!p||now===id);if(same&&!(first&&p))return tint();
 moving=true;now=p?id:'';if(p)view.case.innerHTML=page(p);show(to);if(!p)view.case.innerHTML='';
 document.title=p?p.name+' | April':to==='work'?'Work | April':'April portfolio';
 const t=to==='home'&&click&&id&&document.getElementById(id);t?t.scrollIntoView({behavior:'instant'}):jump(p||click?0:spot[to]);
-if(!first&&click&&to!=='home')view[to].querySelector('h1').focus({preventScroll:true});
+if(!first&&click&&to!=='home')(p?view.case.querySelector('h1'):$('#work h1')).focus({preventScroll:true});
+document.dispatchEvent(new Event('viewchange'));
 requestAnimationFrame(()=>{moving=false;if(on in spot)spot[on]=scrollY;tint()})};
 addEventListener('hashchange',()=>route());route(true);
 
-/* The collage pieces drift at different speeds as you scroll */
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const desk=$('#desk'),bits=[...desk.children];let q=0;
-const drift=()=>{q=0;const r=desk.getBoundingClientRect(),d=r.top+r.height/2-innerHeight/2;if(Math.abs(d)<innerHeight*1.5)bits.forEach(b=>b.style.transform=`translateY(${(d*b.dataset.k).toFixed(1)}px)`)};
-addEventListener('scroll',()=>{q||(q=requestAnimationFrame(drift))},{passive:true});addEventListener('resize',drift);drift()}
 }
 </script>
-<script src="character.js" defer></script>
+<script src="gsap.min.js" defer></script>
+<script src="ScrollTrigger.min.js" defer></script>
+<script src="character-gum.js" defer></script>
+<script src="bubble.js" defer></script>
+<script>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();const c=document.createElement('script');c.src='character.js';document.body.append(c)}},{rootMargin:'1200px'}).observe(document.getElementById('stage'))</script>
 </body>
 </html>
