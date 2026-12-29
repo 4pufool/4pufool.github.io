@@ -86,23 +86,14 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 
 <style>
 #about .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,110px);align-items:center}
-#about svg{width:100%;height:auto;aspect-ratio:1/1.08}
+#about canvas,#about img{display:block;width:100%;height:auto;aspect-ratio:1/1.08;object-fit:contain}
 #about .big{margin:18px 0 24px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 #about p:not(.lab){max-width:44ch;margin-bottom:32px}
 @media(max-width:700px){#about .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="about"><div class="in"><svg viewBox="88 20 464 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated portrait"><g id="a0"><rect x="-143" width="926" height="520" fill="#ff5a3c"/><circle cx="470" cy="180" r="130" fill="#ffc7a8"/><path d="M0 400q90-70 170-20t150-10 160 0 160-30v180H0z" fill="#d93a26"/><path d="M-143 420Q-60 450 1 399V520H-143zM639 340Q710 312 783 352V520H639z" fill="#d93a26"/>
-<path d="M130 520c6-96 70-128 190-132s184 36 190 132z" fill="#2b3f9e"/><path d="M320 388c120 4 184 36 190 132H390c0-60-20-110-70-132z" fill="#1f2d78"/>
-<path d="M272 330h96v66q-48 50-96 0z" fill="#a9623f"/><path d="M272 350q50 44 96 6v18q-48 34-96 0z" fill="#8a4a2e"/>
-<ellipse cx="212" cy="246" rx="20" ry="30" fill="#a9623f"/><ellipse cx="428" cy="246" rx="20" ry="30" fill="#8a4a2e"/>
-<path d="M214 190c0-90 212-90 212 0v66c0 74-52 116-106 116s-106-42-106-116z" fill="#c67a50"/><path d="M372 136c36 8 54 28 54 54v66c0 74-52 116-106 116 60-30 74-150 52-236z" fill="#a9623f"/>
-<path d="M200 214c-16-96 40-146 124-144 78 0 128 48 114 144-14-10-18-34-22-54-60 14-120 6-160-16-14 20-36 30-56 70z" fill="#2b0f1e"/><path d="M236 118q40-34 94-34" stroke="#6b3550" stroke-width="8" fill="none" stroke-linecap="round"/>
-<g class="eye"><circle cx="270" cy="236" r="17" fill="#fff"/><circle cx="370" cy="236" r="17" fill="#fff"/><g id="pup"><circle cx="270" cy="236" r="9" fill="#2b0f1e"/><circle cx="370" cy="236" r="9" fill="#2b0f1e"/></g></g>
-<g fill="none" stroke="#ffd84a" stroke-width="8"><circle cx="270" cy="236" r="38"/><circle cx="370" cy="236" r="38"/><path d="M308 230q12-8 24 0"/></g>
-<path d="M318 250q-14 34 6 36" stroke="#8a4a2e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M286 318q36 24 70-4" stroke="#2b0f1e" stroke-width="7" fill="none" stroke-linecap="round"/>
-<path d="M250 190q20-14 42-4M350 186q22-10 40 4" stroke="#2b0f1e" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="212" cy="284" r="8" fill="#ffd84a"/></g></svg>
-<div><p class="lab">My story</p><h2 class="big">Curious by nature, inspired by travel.</h2><p>I’m April. I enjoy turning ideas into designs that are clear and good to look at, and I’m always keen to learn new tools and skills. Outside work, I love to travel and find fresh inspiration along the way.</p><div class="btns"><a class="pill" href="mailto:4.pufool@gmail.com">Get in touch</a><a class="pill" href="https://drive.google.com/file/d/1436tEUpgBb-ibmDBSFOfcMTMloBclfAQ/view" target="_blank" rel="noopener">Resume</a><a class="pill" href="#work">Work</a></div></div></div></section>
+<section id="about"><div class="in"><canvas id="stage" tabindex="0" role="img" aria-label="Glossy character with four braids who looks towards your cursor"></canvas>
+<div><p class="lab">My story</p><h2 class="big">Curious by nature, inspired by travel.</h2><p>I’m April. I enjoy turning ideas into designs that are clear and good to look at, and I’m always keen to learn new tools and skills. Outside work, I love to travel and find fresh inspiration along the way.</p><div class="btns"><a class="pill write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">Get in touch</a><a class="pill" href="https://drive.google.com/file/d/1436tEUpgBb-ibmDBSFOfcMTMloBclfAQ/view" target="_blank" rel="noopener">Resume</a><a class="pill" href="#work">Work</a></div></div></div></section>
 
 </main>
 
@@ -159,19 +150,10 @@ body:has(#case:not([hidden])) header{mix-blend-mode:normal}
 <main id="case" hidden></main>
 
 <style>
-footer .top{display:grid;grid-template-columns:3fr 1fr 1fr 1fr;gap:40px clamp(16px,1.6vw,28px)}
-footer .lab{color:var(--dim);margin-bottom:12px}
-footer .big{max-width:16ch;margin-bottom:24px}footer .mail a{display:inline-block;overflow-wrap:anywhere;border-bottom:1px solid #555}footer .mail a:hover{border-color:#fff}
-footer li a{display:flex;align-items:center;min-height:36px;width:max-content;max-width:100%}footer li a:hover{color:var(--stone)}
-footer .low{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;margin-top:clamp(80px,10vw,160px);color:var(--dim);font-size:15px}
-@media(max-width:700px){footer .top{grid-template-columns:1fr 1fr}footer .top>:first-child{grid-column:1/-1}}
+footer{padding-top:clamp(24px,2.4vw,36px);padding-bottom:clamp(24px,2.4vw,36px)}
+footer .low{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;color:var(--dim);font-size:15px}
 </style>
-<footer id="contact"><div class="in"><div class="top">
-<div><p class="lab">Stalk meee</p><h2 class="big">Got an idea? Let’s make it look good.</h2><p class="mail"><a href="mailto:4.pufool@gmail.com">4.pufool@gmail.com</a></p></div>
-<div><p class="lab">Pages</p><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li></ul></div>
-<div><p class="lab">Follow</p><ul><li><a href="https://www.instagram.com/aapril.enriquez/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
-<div><p class="lab">Call</p><ul><li><a href="tel:+60166766633">+60 16 676 6633</a></li></ul></div></div>
-<div class="low"><span>©2027 April</span><span>Selangor, Malaysia</span><span>Last updated December 2026</span></div></div></footer>
+<footer id="contact"><div class="in"><div class="low"><span>©2027 April</span><span>Selangor, Malaysia</span><span>Last updated December 2026</span></div></div></footer>
 
 <style>
 #menu{position:fixed;z-index:9;inset:0 0 0 auto;width:min(700px,100%);background:#000;border-left:1px solid #2c2c2c;padding:clamp(14px,2.4vw,34px) var(--gut) 40px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
@@ -185,7 +167,7 @@ footer .low{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40
 </style>
 <div id="dimmer"></div>
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><button id="shut" type="button">Close</button>
-<nav><a href="#work">Work</a><a href="#brands">Brands</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav><a href="#work">Work</a><a href="#brands">Brands</a><a href="#about">About</a><a class="write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">Contact</a></nav>
 <p>Selangor, Malaysia</p></div>
 
 <script>
@@ -240,7 +222,7 @@ shade=c=>dark(c)?'data-dark':'';
 return `<section class="hero${bg?' fit':''}" ${light?'':'data-dark'} style="background:${bg||'#ddd'}"><img src="${h}.jpg" alt="${alt}"></section>
 <section class="head"><div class="in"><span class="tag">${p.type}</span><h1 tabindex="-1">${p.title}</h1><dl><div><dt>Type</dt><dd>${p.type}</dd></div><div><dt>Client</dt><dd>${p.name.replace(' on tour','')}</dd></div><div><dt>Design</dt><dd>April</dd></div></dl></div></section>`+
 p.blocks.map(([k,a,...r])=>k=='text'?`<section class="text"><div class="in"><p class="big">${a}</p></div></section>`:k=='full'?`<section class="full">${img(a)}</section>`:k=='panel'?`<section class="panel" ${shade(r[0])} style="background:${r[0]}">${img(a)}</section>`:`<section class="row ${r.length>3?'four':''}" style="--n:${r.length};--r:${a}"><div class="in">${r.map(img).join('')}</div></section>`).join('')+
-`<section class="did"><div class="in"><a href="#contact">Get in touch</a><div><h2>What I did on this project...</h2><ul>${p.did.map(d=>`<li>${d}</li>`).join('')}</ul></div></div></section>
+`<section class="did"><div class="in"><a class="write" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=4.pufool@gmail.com" target="_blank" rel="noopener">Get in touch</a><div><h2>What I did on this project...</h2><ul>${p.did.map(d=>`<li>${d}</li>`).join('')}</ul></div></div></section>
 <a class="next" href="#${next.id}"><div class="in"><span>Next project: ${next.name}</span>${arrow}</div></a>`};
 
 const menu=v=>{document.body.classList.toggle('on',v);$('#open').setAttribute('aria-expanded',v);(v?$('#shut'):$('#open')).focus({preventScroll:true})};
@@ -256,7 +238,9 @@ addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);
 
 /* Three views share one address: the home page, #work, and #project-name. Back returns to where you were */
 const view={home:$('#home'),work:$('#work'),case:$('#case')},spot={home:0,work:0};let on='home',now='',byClick=false;
-document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))byClick=true});
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))byClick=true;
+/* phones and tablets use their own mail app */
+const w=e.target.closest('a.write');if(w&&matchMedia('(pointer:coarse)').matches){w.href='mailto:4.pufool@gmail.com';w.removeAttribute('target')}});
 addEventListener('scroll',()=>{if(on in spot&&!moving)spot[on]=scrollY},{passive:true});
 let moving=false;
 const jump=y=>scrollTo({top:y,behavior:'instant'});
@@ -277,5 +261,6 @@ const drift=()=>{q=0;const r=desk.getBoundingClientRect(),d=r.top+r.height/2-inn
 addEventListener('scroll',()=>{q||(q=requestAnimationFrame(drift))},{passive:true});addEventListener('resize',drift);drift()}
 }
 </script>
+<script src="character.js" defer></script>
 </body>
 </html>
