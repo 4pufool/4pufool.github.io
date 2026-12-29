@@ -470,7 +470,7 @@ function start() {
     parts.forEach((p, i) => { p.tex = texture(im[i], true, true); });
     const e = texture(im[parts.length], false, false), o = texture(im[parts.length+1], false, false);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, e); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, o);
-    ready = true; size(); if (W > 1) draw(); wake(); cv.classList.add('in'); dispatchEvent(new Event('gumready'));
+    ready = true; size(); if (W > 1) draw(); wake(); cv.classList.add('gum-on'); dispatchEvent(new Event('gumready'));
   }
   cv.addEventListener('webglcontextlost', e => e.preventDefault());
   cv.addEventListener('webglcontextrestored', () => location.reload());
