@@ -4,62 +4,93 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>April portfolio</title>
-<meta name="claude:search" content="A one-page designer portfolio with some sample content. Nine full-screen sections run from an introduction through branding, social media, e-commerce, packaging, print, campaigns, video and website design, with a thumbnail rail on the right, a dark grey slide-out bio panel on the left, links to a full project deck and a full-screen view. Black background, light grotesque lettering and drawn, gently moving artwork.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Host+Grotesk:wght@300;400;500&display=swap">
+<meta name="claude:search" content="A designer's portfolio site with fourteen project pages. A large light headline and a collage of work lead into tall project cards in two columns; each card opens its own page with a wide picture, project details, images on coloured panels and a link to the next project. Then a white wall of brand names, an about section, a contact footer. Light grotesque lettering in black, white and stone.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&display=swap">
 <style>
-:root{color-scheme:dark;--wine:#000;--deep:#000;--pink:#262626;--ink:#f5f3ef;--grey:#a19f9a;--rule:#454543;--coral:#e2745c;--pale:#fbe6ea;--dim:#c99aac;--red:#ff5a3c;--peek:0px;--rail:68px;--panel:min(360px,80vw)}
+:root{color-scheme:dark;--stone:#a9a498;--coral:#e2745c;--dim:#8c8c8c;--gut:max(20px,3vw)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--wine);color:var(--pale);font:300 15px/1.5 "Scto Grotesk A","Host Grotesk",system-ui,sans-serif;letter-spacing:-.02em;overflow:hidden}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-h1,h2,p{margin:0}
-h1,h2{font-weight:300}
-svg text{font-family:"Courier Prime","Courier New",monospace;font-weight:400;letter-spacing:0}svg text[font-weight],svg [font-weight] text{font-weight:700}
-.txt>p:first-child,.cap .nm{font-size:12px;font-weight:500;letter-spacing:0;text-transform:uppercase}
-@media(max-width:600px){:root{--rail:52px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:300 clamp(17px,1.35vw,19px)/1.5 "Scto Grotesk A","Host Grotesk",system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0;font-weight:300;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+section,footer{padding:clamp(56px,7.5vw,112px) var(--gut)}
+.in{max-width:1800px;margin:0 auto}
+.lab{font-size:13px;font-weight:500;letter-spacing:0;text-transform:uppercase;line-height:1.4}
+.big{font-size:clamp(28px,3.2vw,46px);line-height:1.1;letter-spacing:-.035em;text-wrap:pretty}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 28px;border:1px solid;border-radius:99px;font-size:15px;letter-spacing:0;transition:background .2s,color .2s}
+.pill:hover{background:#fff;color:#000}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-main{position:fixed;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding-left:var(--peek);padding-right:var(--rail)}
-main::-webkit-scrollbar{display:none}
-main section{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(24px,5vh,48px);padding:clamp(20px,5vh,56px) clamp(20px,4vw,56px) 24px}
-.art{display:block;width:100%;height:100%;cursor:zoom-in}
-.art svg,#box svg,.art video,#box video{display:block;width:100%;height:100%;object-fit:contain}
-section svg *{animation-play-state:paused}
-section.on svg *{animation-play-state:running}
-.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:end}
-.cap h2{font-size:clamp(18px,2vw,24px);line-height:1.1;letter-spacing:-.035em;grid-column:1/-1}
-.cap .nm{pointer-events:none;color:var(--dim);grid-area:2/2;line-height:44px;align-self:start}
-.all{grid-area:2/1;min-height:44px;display:flex;align-items:center;width:max-content;text-decoration:none}
-.all::before{content:"+";width:1.2em;color:var(--red);font-weight:700}
-.all:hover{font-weight:500}
-@media(max-width:380px){.all{font-size:14px}.cap .nm{font-size:11px}}
-#hi{grid-template-rows:minmax(0,1fr) auto}
-#hi h1{font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance;max-width:20ch}
-#hi .txt{display:grid;gap:12px}
-#hi .txt p{color:var(--dim)}
-#hi .txt button{color:var(--pale);font-weight:500;min-height:44px}
-.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
-@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-@keyframes drift{to{transform:translateX(-200px)}}
-@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-10px)}}
-.spin{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
-.sway{transform-box:fill-box;transform-origin:top;animation:sway 4s ease-in-out infinite}
-.drift{animation:drift 6s linear infinite}
-.bob{animation:bob 4s ease-in-out infinite}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;padding:clamp(14px,2.4vw,34px) var(--gut);mix-blend-mode:difference;pointer-events:none;font-size:20px;letter-spacing:0}
+header.ink{mix-blend-mode:normal;color:#000}
+header>*{pointer-events:auto;min-height:44px;display:flex;align-items:center}
 </style>
-<main id="stage" tabindex="-1">
-<section id="hi" class="on" data-i="0">
-<div style="min-height:0">
-<svg class="art" style="cursor:default" viewBox="-142 0 924 520" role="img" aria-label="Illustrated portrait of a person with cropped hair and round glasses">
-<g id="a0"><rect x="-143" width="926" height="520" fill="#ff5a3c"/><circle cx="470" cy="180" r="130" fill="#ffc7a8"/><path d="M0 400q90-70 170-20t150-10 160 0 160-30v180H0z" fill="#d93a26"/><path d="M-143 420Q-60 450 1 399V520H-143zM639 340Q710 312 783 352V520H639z" fill="#d93a26"/>
+<header><a href="#top">April</a><button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
+
+<style>
+#top{padding-top:clamp(150px,20vw,280px);padding-bottom:clamp(36px,4.5vw,64px)}
+h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-width:17ch;text-wrap:balance}
+#show{padding:0}
+#desk{position:relative;aspect-ratio:2/1;max-height:92vh;width:100%;overflow:hidden;background:var(--coral)}
+#desk img{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:5/6;object-fit:cover;will-change:transform}
+@media(max-width:700px){#desk{aspect-ratio:4/5}#desk img{left:var(--mx);top:var(--my);width:var(--mw)}}
+#intro .big{max-width:27ch;margin-bottom:32px}
+</style>
+<main id="home">
+<section id="top"><div class="in"><h1>I design thoughtful visual experiences across branding, digital, e&#8209;commerce and exhibitions.</h1></div></section>
+<section id="show" aria-label="Selected pieces"><div id="desk">
+<img src="tce-totes.jpg" alt="" data-k=".05" style="--x:3%;--y:12%;--w:19%;--mx:-8%;--my:6%;--mw:44%">
+<img src="vespa.jpg" alt="" data-k=".12" style="--x:79%;--y:8%;--w:18%;--mx:62%;--my:3%;--mw:46%">
+<img src="merit-kitchen.jpg" alt="" data-k="-.08" style="--x:17%;--y:40%;--w:23%;--mx:-4%;--my:56%;--mw:50%">
+<img src="one-motor.jpg" alt="" data-k="-.05" style="--x:61%;--y:36%;--w:22%;--mx:52%;--my:50%;--mw:54%">
+<img src="cosyoung.jpg" alt="" data-k=".02" style="--x:36%;--y:9%;--w:29%;--mx:22%;--my:20%;--mw:56%">
+</div></section>
+<section id="intro"><div class="in"><p class="big">Senior Creative Designer in Selangor, Malaysia. I turn ideas into clear, good&#8209;looking designs, with experience across agency, e&#8209;commerce, tech and exhibition work.</p><a class="pill" href="#work">See my work</a></div></section>
+
+<style>
+#picks{padding-top:0}
+#picks .in{border-top:1px solid #3a3a3a;padding-top:clamp(40px,5.8vw,88px)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,80px) clamp(16px,1.6vw,28px)}
+.cards a{display:block}
+.pic{aspect-ratio:5/6;overflow:hidden;background:#222}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cards a:hover img{transform:scale(1.035)}
+.cards h2,.cards p{font-size:clamp(21px,2.1vw,34px);line-height:1.2;letter-spacing:-.025em}
+.cards .tag{margin-right:8px}
+.cards h2{margin-top:clamp(16px,1.8vw,28px)}
+.cards p{color:var(--dim);text-wrap:pretty}
+.tag{display:inline-block;margin-top:16px;padding:3px 18px;border:1px solid;border-radius:99px;font-size:14px;letter-spacing:0}
+#more{margin-top:clamp(56px,7vw,110px);font-size:clamp(21px,2.1vw,34px);line-height:1.25;letter-spacing:-.025em}
+#more a{color:#b9b4a8;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}#more a:hover{color:#fff}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="picks" aria-label="Selected work"><div class="in"><div id="grid" class="cards"></div>
+<p id="more">There’s plenty more where that came from. <a href="#work">See all my work</a></p></div></section>
+
+<style>
+#brands{background:#fff;color:#000}
+#brands .big{margin:14px 0 clamp(40px,5vw,80px)}
+#names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,48px) clamp(16px,1.6vw,28px)}
+#names li{display:grid;place-items:center;text-align:center;min-height:clamp(72px,8vw,120px);font-size:clamp(19px,1.9vw,30px);font-weight:500;line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+@media(max-width:700px){#names{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="brands"><div class="in"><p class="lab">Brands and clients</p><h2 class="big">Brands I’ve designed for</h2><ul id="names"></ul></div></section>
+
+<style>
+#about .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,110px);align-items:center}
+#about svg{width:100%;height:auto;aspect-ratio:1/1.08}
+#about .big{margin:18px 0 24px}
+#about p:not(.lab){max-width:44ch;margin-bottom:32px}
+@media(max-width:700px){#about .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="in"><svg viewBox="88 20 464 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated portrait"><g id="a0"><rect x="-143" width="926" height="520" fill="#ff5a3c"/><circle cx="470" cy="180" r="130" fill="#ffc7a8"/><path d="M0 400q90-70 170-20t150-10 160 0 160-30v180H0z" fill="#d93a26"/><path d="M-143 420Q-60 450 1 399V520H-143zM639 340Q710 312 783 352V520H639z" fill="#d93a26"/>
 <path d="M130 520c6-96 70-128 190-132s184 36 190 132z" fill="#2b3f9e"/><path d="M320 388c120 4 184 36 190 132H390c0-60-20-110-70-132z" fill="#1f2d78"/>
 <path d="M272 330h96v66q-48 50-96 0z" fill="#a9623f"/><path d="M272 350q50 44 96 6v18q-48 34-96 0z" fill="#8a4a2e"/>
 <ellipse cx="212" cy="246" rx="20" ry="30" fill="#a9623f"/><ellipse cx="428" cy="246" rx="20" ry="30" fill="#8a4a2e"/>
@@ -68,211 +99,182 @@ section.on svg *{animation-play-state:running}
 <g class="eye"><circle cx="270" cy="236" r="17" fill="#fff"/><circle cx="370" cy="236" r="17" fill="#fff"/><g id="pup"><circle cx="270" cy="236" r="9" fill="#2b0f1e"/><circle cx="370" cy="236" r="9" fill="#2b0f1e"/></g></g>
 <g fill="none" stroke="#ffd84a" stroke-width="8"><circle cx="270" cy="236" r="38"/><circle cx="370" cy="236" r="38"/><path d="M308 230q12-8 24 0"/></g>
 <path d="M318 250q-14 34 6 36" stroke="#8a4a2e" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M286 318q36 24 70-4" stroke="#2b0f1e" stroke-width="7" fill="none" stroke-linecap="round"/>
-<path d="M250 190q20-14 42-4M350 186q22-10 40 4" stroke="#2b0f1e" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="212" cy="284" r="8" fill="#ffd84a"/></g>
-</svg></div>
-<div class="txt"><p>Introduction</p><h1>Scroll to explore my work</h1>
-<p>Some projects shown are samples.<br><button id="more" type="button">Read the bio</button></p></div>
-</section>
+<path d="M250 190q20-14 42-4M350 186q22-10 40 4" stroke="#2b0f1e" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="212" cy="284" r="8" fill="#ffd84a"/></g></svg>
+<div><p class="lab">My story</p><h2 class="big">Curious by nature, inspired by travel.</h2><p>I’m April. I enjoy turning ideas into designs that are clear and good to look at, and I’m always keen to learn new tools and skills. Outside work, I love to travel and find fresh inspiration along the way.</p><a class="pill" href="#contact">Stalk meee</a></div></div></section>
+
 </main>
 
 <style>
-#rail{position:fixed;right:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;justify-content:center;overflow-y:auto;scrollbar-width:none}
-#rail button{flex:none;height:min(46px,9vh);padding:4px 10px;opacity:.4}
-#rail button:hover{opacity:.8}
-#rail button[aria-current]{opacity:1}
-#rail svg{width:100%;height:100%;display:block}
-@media(max-width:600px){#rail button{padding:4px 8px 4px 4px}}
+[hidden]{display:none!important}
+body:has(#case:not([hidden])) header{mix-blend-mode:normal}
+#case{background:#fff;color:#000}
+#case section{padding-top:0;padding-bottom:0}
+#case .hero{height:min(56.25vw,100vh);min-height:300px;padding:0;overflow:hidden}
+#case .hero img{width:100%;height:100%;object-fit:cover}
+#case .hero[data-dark]:not(.fit){position:relative}#case .hero[data-dark]:not(.fit)::after{content:"";position:absolute;inset:0 0 auto;height:130px;background:linear-gradient(#0009,#0000)}
+#case .hero.fit{padding:clamp(70px,7vw,110px) var(--gut) clamp(20px,3vw,48px)}#case .hero.fit img,#case .panel img{object-fit:contain}
+#case .head{padding-top:clamp(36px,4.5vw,72px)}
+#case .tag{margin:0 0 clamp(16px,2vw,30px);font-size:13px}
+#case h1{max-width:22ch;outline:0}
+#case dl{display:flex;flex-wrap:wrap;gap:16px clamp(32px,4vw,64px);margin:clamp(28px,4vw,56px) 0 clamp(48px,6vw,96px);padding-top:clamp(20px,2.4vw,36px);border-top:1px solid #000;font-size:clamp(18px,1.6vw,24px);line-height:1.3}
+#case dd{margin:0;color:#6b6b6b}
+#case .panel{padding:clamp(20px,7vw,110px) var(--gut)}
+#case .panel img{width:100%;max-width:1400px;max-height:88vh;margin:0 auto}
+#case .full{padding:0}#case .full img{width:100%}
+#case .row{padding:clamp(20px,3vw,48px) var(--gut)}
+#case .row .in{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(10px,1.6vw,28px)}
+#case .row img{width:100%;height:100%;object-fit:cover;aspect-ratio:var(--r)}
+#case .text{padding-top:clamp(56px,8vw,130px);padding-bottom:clamp(56px,8vw,130px)}
+#case .text .big{max-width:30ch}
+#case .did{background:#f4f5ef;padding-top:clamp(56px,7vw,110px);padding-bottom:clamp(56px,7vw,110px)}
+#case .did .in{display:grid;grid-template-columns:1fr 3fr;gap:28px}
+#case .did a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px}
+#case .did h2{font-size:clamp(30px,4.1vw,62px);line-height:1.15;letter-spacing:-.025em;margin-bottom:clamp(24px,3vw,48px)}
+#case .did ul{columns:2;font-size:clamp(20px,1.9vw,28px);line-height:1.5}
+#case .next{display:block;background:#f4f5ef;padding:0 var(--gut) clamp(40px,5vw,80px)}
+#case .next .in{border-top:1px solid #000;padding-top:clamp(20px,2.4vw,36px);font-size:clamp(30px,4.1vw,62px);line-height:1.15;letter-spacing:-.025em;display:flex;justify-content:space-between;align-items:center;gap:20px}
+#case .next svg{flex:none;width:clamp(28px,3.6vw,54px);transition:transform .25s}#case .next:hover svg{transform:translateX(8px)}
+@media(max-width:700px){#case .row.four .in{grid-template-columns:repeat(2,minmax(0,1fr))}#case .did .in{grid-template-columns:minmax(0,1fr)}#case .did a{order:2}#case .hero{height:75vw}#case .hero.fit{padding-top:76px}}
 </style>
-<nav id="rail" aria-label="Work"></nav>
+<style>
+#work{background:#fff;color:#000}
+#work .intro{padding-top:clamp(150px,20vw,280px);padding-bottom:0}
+#work h1{font-size:clamp(32px,4.1vw,64px);line-height:1.2;max-width:25ch;outline:0}
+#sift{display:flex;align-items:baseline;gap:14px 40px;margin-top:clamp(44px,7vw,112px);border-top:1px solid #000;padding-top:clamp(24px,3vw,44px)}
+#kinds{display:flex;flex-wrap:wrap;gap:0 8px}
+#kinds button{min-height:44px;font-size:14px;letter-spacing:0}
+#kinds button{display:inline-flex;align-items:center;position:relative;padding:0 17px;isolation:isolate}
+#kinds button::before{content:"";position:absolute;z-index:-1;inset:9px 0;border:1px solid #000;border-radius:99px;transition:background .2s}
+#kinds button:hover::before{background:#ececec}#kinds [aria-pressed=true]{color:#fff}#kinds [aria-pressed=true]::before{background:#000!important}
+#work .cards p{color:#666}
+#every{align-content:start;min-height:70vh}
+#all{display:block;margin:clamp(48px,6vw,96px) auto 0;min-height:44px;padding:0 20px;font-size:20px}#all:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(max-width:700px){#sift{flex-direction:column}}
+</style>
+<main id="work" hidden><section class="intro"><div class="in"><h1 tabindex="-1">From first sketch to final file. Logos, packs, posts and booths, made to be noticed and easy to like.</h1>
+<div id="sift"><h2 class="lab">Filter</h2><div id="kinds" role="group" aria-label="Filter projects"></div></div></div></section>
+<section><div class="in"><div id="every" class="cards" aria-live="off"></div><button id="all" type="button">Show More</button></div></section></main>
+<main id="case" hidden></main>
 
 <style>
-#bio{position:fixed;z-index:3;left:0;top:0;bottom:0;width:var(--panel);background:var(--pink);color:var(--ink);transform:translateX(calc(var(--peek) - 100%));transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.open #bio{transform:none}
-#in::-webkit-scrollbar,#rail::-webkit-scrollbar{display:none}
-#bio{--g:clamp(16px,3vh,30px)}
-#in{height:100%;overflow-y:auto;scrollbar-width:none;padding:clamp(24px,3.6vh,36px) 30px;display:flex;flex-direction:column;letter-spacing:0}
-#in>*{flex:none}
-#loc{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--grey)}
-#loc::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral)}
-#in h2{font-size:clamp(28px,8vw,34px);font-weight:400;line-height:1.1;letter-spacing:-.025em;margin-top:var(--g)}
-#role{font-size:16px;font-weight:400;color:var(--coral);margin-top:1px}
-#say{max-width:30ch;text-wrap:pretty;line-height:1.6;color:#d6d4cf;margin-top:calc(var(--g)*.75)}
-#in hr{border:0;height:1px;width:100%;margin:var(--g) 0;background:var(--rule)}
-#in #do{font-size:12px;font-weight:500;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:auto 0 10px;padding-top:calc(var(--g)*1.4)}
-#idx button{display:flex;align-items:center;width:100%;min-height:27px;text-align:left;font-size:14px}
-#idx button:first-child{display:none}
-#idx button:hover,#idx button[aria-current]{font-weight:500}
-#in #con{font-size:25px;letter-spacing:-.025em;margin:0 0 12px}
-#in dl{margin:0;display:grid;grid-template-columns:74px minmax(0,1fr);gap:5px 0;font-size:13px}
-#in dt{color:var(--grey)}#in dd{margin:0;overflow-wrap:anywhere}
-#in dd a{text-decoration:none}#in dd a:hover{font-weight:500}
-#upd{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--grey)}
-/* Toggle: a folder tab in the panel's own grey, growing out of its edge. Slides out and bounces */
-#grip{position:absolute;left:100%;top:50%;width:44px;height:120px;margin-top:-60px;clip-path:inset(-10px -30px -10px 0)}
-#grip svg{display:block;width:30px;height:120px;overflow:visible}
-#slide{transition:transform .5s cubic-bezier(.3,1.9,.5,1);animation:peek 3.6s 2.5s infinite}
-#grip:hover #slide,#grip:focus-visible #slide{transform:translateX(8px);animation:none}
-.open #grip #slide{transform:none;transition:none;animation:none}
-@keyframes peek{0%,58%,100%{translate:0;animation-timing-function:cubic-bezier(.2,.7,.4,1)}66%{translate:13px;animation-timing-function:cubic-bezier(.6,0,.9,.4)}74%{translate:0;animation-timing-function:cubic-bezier(.2,.7,.4,1)}80%{translate:6px;animation-timing-function:cubic-bezier(.6,0,.9,.4)}86%{translate:0;animation-timing-function:cubic-bezier(.2,.7,.4,1)}90%{translate:2px;animation-timing-function:cubic-bezier(.6,0,.9,.4)}94%{translate:0}}
-#grip text{font:400 12px "Scto Grotesk A","Host Grotesk",system-ui,sans-serif;letter-spacing:.05em;fill:var(--ink)}
-#grip:focus-visible{outline:0}#grip:focus-visible .front{stroke:var(--coral);stroke-width:2}
-#grip .no,.open #grip .hi{display:none}.open #grip .no{display:inline}
-@media(max-width:600px){}
-#hint{position:absolute;top:0;height:100%;right:0;width:var(--peek);background:var(--pink);outline:0}
-.open #hint{display:none}
-#pop{position:fixed;z-index:5;width:220px;height:160px;pointer-events:none;display:none;transform:rotate(-4deg)}
-#tip{position:fixed;z-index:2;right:var(--rail);transform:translateY(-50%);display:none;background:var(--pink);color:var(--ink);padding:4px 12px;pointer-events:none;white-space:nowrap}
-#pop svg{width:100%;height:100%}
-@media(min-width:1000px){.open main{padding-left:var(--panel)}}
+footer .top{display:grid;grid-template-columns:3fr 1fr 1fr 1fr;gap:40px clamp(16px,1.6vw,28px)}
+footer .lab{color:var(--dim);margin-bottom:12px}
+footer .big{max-width:16ch;margin-bottom:24px}footer .mail a{display:inline-block;overflow-wrap:anywhere;border-bottom:1px solid #555}footer .mail a:hover{border-color:#fff}
+footer li a{display:flex;align-items:center;min-height:36px;width:max-content;max-width:100%}footer li a:hover{color:var(--stone)}
+footer .low{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;margin-top:clamp(80px,10vw,160px);color:var(--dim);font-size:15px}
+@media(max-width:700px){footer .top{grid-template-columns:1fr 1fr}footer .top>:first-child{grid-column:1/-1}}
 </style>
-<aside id="bio" aria-label="About April">
-<div id="in">
-<p id="loc">Selangor, Malaysia</p>
-<h2>Hello, I’m April</h2>
-<p id="role">Senior Creative Designer</p>
-<p id="say">I design thoughtful visual experiences across branding, digital, <span style="white-space:nowrap">e-commerce</span> and exhibitions. Curious by nature, inspired by travel.</p>
-<h2 id="do">My Creative Side</h2>
-<nav id="idx" aria-labelledby="do"></nav>
-<hr>
-<h2 id="con">Stalk meee</h2>
-<dl><dt>Email</dt><dd><a href="mailto:4.pufool@gmail.com">4.pufool@gmail.com</a></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/aapril.enriquez/" target="_blank" rel="noopener">@aapril.enriquez</a></dd><dt>Phone</dt><dd><a href="tel:+60166766633">+60 16 676 6633</a></dd></dl>
-<hr>
-<p id="upd"><span>Last updated</span><span>December 2026</span></p>
-</div>
-<button id="hint" type="button" tabindex="-1" aria-hidden="true"></button>
-<button id="grip" type="button" aria-label="Open bio" aria-expanded="false" aria-controls="in"><svg viewBox="0 0 30 120" aria-hidden="true"><g fill="var(--pink)"><path d="M-1 0H0C0 7 3 10 10 10H12V110H10C3 110 0 113 0 120H-1Z"/><g id="slide"><path class="front" d="M-40 10H22Q30 10 30 18V102Q30 110 22 110H-40Z"/><g id="lab" transform="translate(19 60) rotate(-90)" text-anchor="middle"><text class="hi">APRIL 01</text><text class="no">CLOSE</text></g></g></g></svg></button>
-</aside>
-<div id="pop" aria-hidden="true"></div><div id="tip" aria-hidden="true"></div>
+<footer id="contact"><div class="in"><div class="top">
+<div><p class="lab">Stalk meee</p><h2 class="big">Got an idea? Let’s make it look good.</h2><p class="mail"><a href="mailto:4.pufool@gmail.com">4.pufool@gmail.com</a></p></div>
+<div><p class="lab">Pages</p><ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li></ul></div>
+<div><p class="lab">Follow</p><ul><li><a href="https://www.instagram.com/aapril.enriquez/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+<div><p class="lab">Call</p><ul><li><a href="tel:+60166766633">+60 16 676 6633</a></li></ul></div></div>
+<div class="low"><span>©2027 April</span><span>Selangor, Malaysia</span><span>Last updated December 2026</span></div></div></footer>
 
 <style>
-#box{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:24px;background:var(--deep);color:var(--pale)}
-#box button{width:100%;height:calc(100% - 32px);cursor:zoom-out}
-#box p{text-align:center;color:var(--dim);line-height:32px}
-#intro{position:fixed;inset:0;z-index:9;background:var(--wine);display:grid;place-items:center;cursor:pointer}
-#intro.bye{opacity:0;transition:opacity .4s;pointer-events:none}
-#intro svg{position:absolute;width:min(56vw,380px);height:min(56vw,300px);left:50%;top:50%;translate:-50% -50%;rotate:var(--r);animation:deal .35s both cubic-bezier(.2,.9,.3,1)}
-@keyframes deal{from{opacity:0;transform:translateY(40vh)}}
-#intro p{position:absolute;top:50%;left:32px;transform:translateY(-50%);font-variant-numeric:tabular-nums}#intro p+p{left:auto;right:32px}
-@media(max-width:700px){#intro p,#intro p+p{top:auto;bottom:32px;transform:none}#intro p{left:20px}#intro p+p{right:20px}}
+#menu{position:fixed;z-index:9;inset:0 0 0 auto;width:min(700px,100%);background:#000;border-left:1px solid #2c2c2c;padding:clamp(14px,2.4vw,34px) var(--gut) 40px;display:flex;flex-direction:column;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),visibility 0s .5s}
+.on #menu{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#shut{align-self:flex-end;min-height:44px;font-size:20px;letter-spacing:0}
+#menu nav{margin:auto 0}
+#menu nav a{display:block;font-size:clamp(38px,5vw,54px);line-height:1.35;letter-spacing:-.03em;color:#fff;transition:opacity .2s}
+#menu nav:hover a:not(:hover){opacity:.4}
+#dimmer{position:fixed;z-index:8;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s}
+.on #dimmer{opacity:.6;pointer-events:auto}
 </style>
-<dialog id="box" aria-label="Full-screen artwork"><button type="button" aria-label="Close full-screen artwork"></button><p>Click anywhere to close</p></dialog>
-
-<style>
-/* Phones: a feed of full-width visuals. The bio is a sheet that rises from the bottom, with its folder tab on the top edge */
-@media(max-width:700px){
-:root{--rail:0px}
-#rail,#tip{display:none}
-main{scroll-snap-type:none;transition:opacity .3s}
-.open main{opacity:.3}
-main section{height:auto;display:block;padding:0 0 44px}
-main .art{height:auto;aspect-ratio:16/9}
-.cap{padding:14px 20px 0}
-.cap h2{font-size:23px}
-.all{font-size:16px}
-main section:last-child{padding-bottom:104px}
-#hi{height:calc(100vh - 64px);height:calc(100svh - 64px);display:grid;gap:22px;padding-bottom:36px}
-#hi>div:first-child{overflow:hidden;position:relative}
-#hi .art{position:absolute;top:0;left:50%;height:100%;width:auto;aspect-ratio:924/520;max-width:none;transform:translateX(-50%)}
-#hi .txt{padding:0 20px;gap:8px}
-#hi h1{font-size:clamp(27px,8vw,34px)}
-#hi .txt p+h1~p{font-size:15px}#hi .txt>p:first-child{font-size:12px}
-#bio{top:auto;width:100%;transform:translateY(100%)}
-#in{height:auto;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);padding:26px 20px 30px;overscroll-behavior:contain;background:var(--pink)}
-#in h2{font-size:32px}
-#say{max-width:none;font-size:16px}
-#idx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px}
-#idx button{min-height:40px;font-size:15px}
-#in dl{grid-template-columns:92px minmax(0,1fr);gap:0;font-size:15px;line-height:36px}
-#in dd a{display:block}
-#grip{left:auto;right:16px;top:-44px;width:120px;height:44px;margin:0;clip-path:inset(-20px -10px 0 -10px)}
-#grip svg{position:absolute;left:0;top:44px;transform:rotate(-90deg);transform-origin:0 0}
-#lab{transform:translate(10.5px,60px) rotate(90deg)}
-#box{padding:0 0 24px}
-}
-@media(max-width:380px){#idx button{font-size:14px}}
-</style>
+<div id="dimmer"></div>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu"><button id="shut" type="button">Close</button>
+<nav><a href="#work">Work</a><a href="#brands">Brands</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<p>Selangor, Malaysia</p></div>
 
 <script>
 {
-/* Edit the work here. For a video give video and poster file names in place of art. art is SVG markup; for a photo use <image href="photo.jpg" width="800" height="500"/> */
-/* Where "View All Projects" goes. Give one section its own page by adding link:"https://..." to it */
-const all="https://monthofapriil-portfolio.my.canva.site/";
+/* Projects. Blocks: full = edge to edge, panel = image on a colour, row = images side by side (with their shape), text = large paragraph.
+   hero: [image, colour behind it (leave out to fill the frame), 1 if the picture is light] */
 const work=[
-{section:"Branding",name:"Rico",type:"Jitter motion template, shown as a sample",info:"A brand kit in motion. Type pairing, colour, photography and wordmark sit together on one moving board.",year:"2025",w:1920,h:1080,video:"branding.mp4",poster:"branding.jpg"},
-{section:"Social and Digital",link:"https://monthofapriil-portfolio.my.canva.site/social-media",name:"Social media posts",type:"Social media",info:"Post designs for food, pet care and home living brands.",year:"2026",w:1920,h:1080,video:"social.mp4",poster:"social.jpg"},
-{section:"E - Commerce",link:"https://monthofapriil-portfolio.my.canva.site/e-commerce",name:"Slow Kiln shop",type:"Online store",info:"A small shop with the basket always in view, so buying a cup never means leaving the shelf.",year:"2025",x:-44.5,w:889,h:500,
-art:`<rect x="-45" y="0" width="890" height="500" fill="#0f8f8c"/><rect width="800" height="500" fill="#0f8f8c"/><rect x="42" y="52" width="740" height="420" rx="14" fill="#0a5f5d"/><rect x="30" y="38" width="740" height="420" rx="14" fill="#fff6e6"/><text x="56" y="92" font-size="28" font-weight="700" fill="#2b0f1e">Slow Kiln shop</text><path d="M56 118h482" stroke="#2b0f1e" stroke-width="3"/><rect x="56" y="150" width="150" height="190" fill="#f7a8c0"/><g transform="translate(131 238)"><path d="M-14-60h28v24c26 12 34 36 30 62-4 24-16 44-24 44h-40c-8 0-20-20-24-44-4-26 4-50 30-62z" fill="#2b4fc4"/><path d="M14-60v24c26 12 34 36 30 62-4 24-16 44-24 44H4c18-34 18-76-4-106v-24z" fill="#0003"/></g><text x="56" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Vase</text><text x="56" y="396" font-size="18" fill="#2b0f1e">RM 180</text><rect x="222" y="150" width="150" height="190" fill="#ffd84a"/><g transform="translate(297 238)"><path d="M-46-20h84c0 50-16 88-32 88h-24c-14 0-28-38-28-88z" fill="#ff5a3c"/><path d="M14-20h24c0 50-16 88-32 88H-8C10 48 16 18 14-20z" fill="#0003"/><path d="M38-8c34-4 28 44-8 40" stroke="#ff5a3c" stroke-width="10" fill="none"/></g><text x="222" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Cup</text><text x="222" y="396" font-size="18" fill="#2b0f1e">RM 65</text><rect x="388" y="150" width="150" height="190" fill="#bfe6df"/><g transform="translate(463 238)"><path d="M-58-6H58c0 44-26 74-40 74h-36c-14 0-40-30-40-74z" fill="#c8324e"/><path d="M28-6h30c0 44-26 74-40 74H-2C18 50 28 26 28-6z" fill="#0003"/><ellipse cx="0" cy="-6" rx="58" ry="12" fill="#0004"/></g><text x="388" y="372" font-size="20" font-weight="700" fill="#2b0f1e">Bowl</text><text x="388" y="396" font-size="18" fill="#2b0f1e">RM 90</text><path d="M562 38h194a14 14 0 0 1 14 14v392a14 14 0 0 1-14 14H562z" fill="#2b0f1e"/><g fill="#fff6e6" font-size="19"><text x="586" y="92" font-size="26" font-weight="700">Basket</text><text x="586" y="150">1 Vase</text><text x="746" y="150" text-anchor="end">180</text><text x="586" y="186">2 Cups</text><text x="746" y="186" text-anchor="end">130</text><path d="M586 212h160" stroke="#fff6e6" stroke-width="2"/><text x="586" y="248" font-weight="700">Total</text><text x="746" y="248" text-anchor="end" font-weight="700">RM 310</text></g><rect x="586" y="376" width="160" height="54" rx="27" fill="#ff5a3c"/><text x="666" y="410" text-anchor="middle" font-size="21" font-weight="700" fill="#2b0f1e">Check out</text><path class="bob" d="M734 418l0 56 14-12 10 22 13-6-10-21 19-1z" fill="#fff" stroke="#2b0f1e" stroke-width="4" stroke-linejoin="round"/>`},
-{section:"Packaging and Merch",link:"https://monthofapriil-portfolio.my.canva.site/packaging",name:"Peel",type:"Tinned fruit range",info:"Three tins that stack into one long orchard. The labels run without a front, so the shelf always looks finished.",year:"2024",x:-44.5,w:889,h:500,
-art:`<rect x="-45" y="0" width="890" height="500" fill="#c8324e"/><rect x="-45" y="390" width="890" height="110" fill="#8f1f38"/><rect width="800" height="500" fill="#c8324e"/><rect y="390" width="800" height="110" fill="#8f1f38"/>
-${[[90,"#ffd84a","#e8a91c","#ff5a3c","Mango"],[310,"#fff3e0","#efcfae","#0f8f8c","Guava"],[530,"#f7a8c0","#e07d9d","#2b4fc4","Plum"]].map(([x,a,b,c,t])=>`<path d="M${x+20} 420l170 0 50 40H${x+60}z" fill="#651226"/><path d="M${x} 130v280a90 24 0 0 0 180 0V130z" fill="${a}"/><path d="M${x+130} 130v301a90 24 0 0 0 50-21V130z" fill="${b}"/><circle cx="${x+84}" cy="262" r="56" fill="${c}"/><path d="M${x+84} 206a56 56 0 0 1 0 112 74 74 0 0 0 0-112" fill="#0003"/><path d="M${x+84} 208q4-34 40-34-2 32-40 34" fill="#2b0f1e"/><path d="M${x+52} 244q6-18 22-22" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><text x="${x+84}" y="380" text-anchor="middle" font-size="36" font-weight="700" fill="#2b0f1e">${t}</text><path d="M${x} 126v16a90 24 0 0 0 180 0v-16z" fill="#a8a3ad"/><ellipse cx="${x+90}" cy="126" rx="90" ry="24" fill="#e9e5ec"/><ellipse cx="${x+90}" cy="126" rx="74" ry="17" fill="#c5bfca"/><ellipse cx="${x+104}" cy="124" rx="24" ry="7" fill="none" stroke="#e9e5ec" stroke-width="5"/>`).join('')}`},
-{section:"Illustration and Print",link:"https://monthofapriil-portfolio.my.canva.site/illustration",name:"Moth Hours",type:"Record sleeve",info:"Sleeve and label for a slow, quiet album. The wings print in two spot inks, with the overlap doing the work of a third.",year:"2025",x:-44.5,w:889,h:500,
-art:`<rect x="-45" y="0" width="890" height="500" fill="#0f8f8c"/><rect width="800" height="500" fill="#0f8f8c"/><rect x="150" y="66" width="400" height="400" fill="#0a5f5d"/>
-<g class="spin"><circle cx="530" cy="250" r="184" fill="#1a1020"/><g fill="none" stroke="#3a2740" stroke-width="3"><circle cx="530" cy="250" r="164"/><circle cx="530" cy="250" r="142"/><circle cx="530" cy="250" r="120"/><circle cx="530" cy="250" r="98"/></g><circle cx="530" cy="250" r="64" fill="#ff5a3c"/><path d="M530 186a64 64 0 0 1 64 64h-64z" fill="#ffd84a"/><circle cx="530" cy="250" r="8" fill="#0f8f8c"/></g>
-<rect x="130" y="50" width="400" height="400" fill="#f7a8c0"/><circle cx="330" cy="170" r="84" fill="#fff3e0"/>
-<path d="M322 220C250 100 160 130 150 180s60 120 172 90z" fill="#c8324e"/><path d="M338 220c72-120 162-90 172-40s-60 120-172 90z" fill="#a02040"/><path d="M322 262c-90 0-130 50-110 100s90 20 110-60z" fill="#ff5a3c"/><path d="M338 262c90 0 130 50 110 100s-90 20-110-60z" fill="#d93a26"/>
-<g fill="#2b0f1e"><circle cx="222" cy="196" r="20"/><circle cx="438" cy="196" r="20"/><ellipse cx="330" cy="274" rx="17" ry="76"/></g><g fill="#ffd84a"><circle cx="222" cy="196" r="8"/><circle cx="438" cy="196" r="8"/><path d="M314 262h32v8h-32zM315 286h30v8h-30zM318 310h24v8h-24z"/></g><path d="M324 204q-10-50-44-56M336 204q10-50 44-56" stroke="#2b0f1e" stroke-width="6" fill="none" stroke-linecap="round"/><text x="150" y="430" font-size="26" font-weight="700" fill="#2b0f1e">Moth Hours</text>`},
-{section:"Campaigns and Events",link:"https://monthofapriil-portfolio.my.canva.site/campaign",name:"Pasar Lampu",type:"Night market campaign",info:"Identity and posters for a street market that only opens after dark. Every stall gets its own lantern colour, so the poster doubles as a map.",year:"2026",w:1920,h:1080,
-art:`<rect width="1920" height="1080" fill="#f7a8c0"/>${[54,672,1290].map(x=>`<rect x="${x+14}" y="194" width="576" height="720" fill="#c96f8c"/><g transform="translate(${x} 180) scale(1.2)"><rect width="480" height="600" fill="#2a2a86"/><circle cx="370" cy="110" r="52" fill="#ffe6a3"/><path d="M0 330l70-60 60 40 90-90 80 80 70-50 110 90v260H0z" fill="#20206b"/><path d="M0 70Q240 190 480 60" stroke="#f7a8c0" stroke-width="4" fill="none"/>
-${[[60,96,"#ff5a3c"],[150,122,"#ffd84a"],[245,128,"#f7a8c0"],[340,114,"#3fc7b4"],[425,82,"#ff5a3c"]].map(([x,y,c])=>`<g class="sway"><path d="M${x} ${y}v24" stroke="#f7a8c0" stroke-width="3"/><ellipse cx="${x}" cy="${y+58}" rx="30" ry="36" fill="${c}"/><path d="M${x} ${y+22}a30 36 0 0 1 0 72 46 60 0 0 0 0-72" fill="#0002"/><rect x="${x-14}" y="${y+18}" width="28" height="8" fill="#17174f"/><rect x="${x-14}" y="${y+90}" width="28" height="8" fill="#17174f"/></g>`).join('')}
-${[[20,"#ff5a3c"],[172,"#ffd84a"],[324,"#3fc7b4"]].map(([x,c])=>`<rect x="${x+8}" y="350" width="120" height="150" fill="#ffe6a3"/><rect x="${x+8}" y="430" width="120" height="70" fill="#8d2f56"/><circle cx="${x+68}" cy="396" r="18" fill="#2b0f1e"/><path d="M${x+38} 432q30-34 60 0z" fill="#2b0f1e"/><path d="M${x} 350l14-40h108l14 40z" fill="${c}"/>${[0,1,2,3].map(i=>`<path d="M${x+i*34} 350h34a17 17 0 0 1-34 0" fill="${i%2?'#fff3e0':c}"/>`).join('')}`).join('')}
-<rect y="500" width="480" height="100" fill="#ff5a3c"/><text x="240" y="566" text-anchor="middle" font-size="50" font-weight="700" fill="#fff3e0" textLength="420">PASAR LAMPU</text></g>`).join("")}`},
-{section:"Motion and Video",link:"https://monthofapriil-portfolio.my.canva.site/video",name:"The Long Way Home",type:"Looping short",info:"A twelve-second loop about taking the hill road for no reason. Drawn and animated over one weekend.",year:"2024",y:25,w:800,h:450,
-art:`<rect width="800" height="500" fill="#ffc7a8"/><circle cx="560" cy="210" r="110" fill="#ff5a3c"/><path d="M0 290q100-90 200 0t200 0 200 0 200 0v210H0z" fill="#e07d9d"/><clipPath id="cv"><rect width="800" height="500"/></clipPath><g clip-path="url(#cv)"><g class="drift"><path d="M0 350${'q50-60 100 0t100 0'.repeat(5)}V500H0z" fill="#a02040"/></g><rect y="416" width="800" height="84" fill="#5a1c48"/><g class="drift" style="animation-duration:1.6s"><path d="M0 460h1000" stroke="#ffd84a" stroke-width="7" stroke-dasharray="60 40"/></g></g>
-${[290,470].map(x=>`<g class="spin" style="animation-duration:1.6s"><circle cx="${x}" cy="370" r="58" fill="none" stroke="#1a1020" stroke-width="9"/><path d="M${x-54} 370h108M${x} 316v108M${x-38} 332l76 76M${x+38} 332l-76 76" stroke="#fff3e0" stroke-width="2.5"/></g>`).join('')}
-<path d="M290 370l50-96h104l-66 96zM340 274l38 96M470 370l-34-126h28" stroke="#2b4fc4" stroke-width="10" fill="none" stroke-linejoin="round"/><path d="M318 258h46" stroke="#1a1020" stroke-width="12" stroke-linecap="round"/>
-<path d="M342 252l54 44-14 68h26" stroke="#1f2d78" stroke-width="25" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M340 256c-10-60 20-94 60-104l22 30c-24 20-34 44-34 74z" fill="#ffd84a"/><path d="M400 180l34 46 24 16" stroke="#e8a91c" stroke-width="17" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="424" cy="136" r="26" fill="#a9623f"/><path d="M394 132c0-44 60-46 62-6z" fill="#0f8f8c"/><path d="M400 158q-50-10-84 14 40-6 80 6z" fill="#ff5a3c"/><circle cx="66" cy="84" r="34" fill="#2b0f1e"/><path d="M56 66l30 18-30 18z" fill="#fff3e0"/><text x="114" y="92" font-size="24" font-weight="700" fill="#2b0f1e">0:12</text>`},
-{section:"Web and UI/UX",name:"House of Stairs",type:"Guesthouse website",info:"A booking site for a small house that is mostly stairs. The building turns the page into a climb.",year:"2024",x:-44.5,w:889,h:500,
-art:`<rect x="-45" y="0" width="890" height="500" fill="#2b4fc4"/><rect width="800" height="500" fill="#2b4fc4"/><rect x="62" y="44" width="700" height="430" rx="16" fill="#1d3794"/><rect x="50" y="30" width="700" height="430" rx="16" fill="#fff3e0"/><circle cx="78" cy="54" r="8" fill="#ff5a3c"/><circle cx="102" cy="54" r="8" fill="#ffd84a"/><circle cx="126" cy="54" r="8" fill="#0f8f8c"/><rect x="156" y="42" width="560" height="24" rx="12" fill="#efd6bd"/><clipPath id="wc"><path d="M50 78h700v366a16 16 0 0 1-16 16H66a16 16 0 0 1-16-16z"/></clipPath><g clip-path="url(#wc)"><rect x="50" y="78" width="700" height="382" fill="#ffb199"/><g transform="translate(196 72) scale(.8)"><rect width="800" height="500" fill="#ffb199"/><circle cx="620" cy="130" r="64" fill="#fff3e0"/><path d="M400 480L90 330l310-150 310 150z" fill="#e8745a"/>
-<path d="M240 330l160 78V218l-160-78z" fill="#fff3e0"/><path d="M400 408l160-78V140l-160 78z" fill="#c8324e"/><path d="M240 140l160-78 160 78-160 78z" fill="#ffd84a"/><path d="M300 140l100-49 100 49-100 49z" fill="#c98f00"/><path d="M322 151l78-38 78 38-78 38z" fill="#2b0f1e"/>
-<path d="M280 350v-80q22-24 44 22v80z" fill="#2b4fc4"/><path d="M345 240l34 17v44l-34-17z" fill="#2b4fc4"/><path d="M430 262l34-17v44l-34 17z" fill="#ffd84a"/><path d="M500 228l34-17v44l-34 17z" fill="#ffd84a"/>
-${[0,1,2,3,4,5].map(i=>{const x=400+i*27,y=408-i*13,h=(i+1)*17;return `<path d="M${x} ${y-h}l27-13 44 22-27 13z" fill="#f7a8c0"/><path d="M${x} ${y-h}l44 22v${h}l-44-22z" fill="#fff3e0"/><path d="M${x+44} ${y-h+22}l27-13v${h}l-27 13z" fill="#a02040"/>`}).reverse().join('')}
-<g class="bob"><circle cx="400" cy="60" r="26" fill="#ff5a3c"/><path d="M400 34a26 26 0 0 1 0 52 40 40 0 0 0 0-52" fill="#c4260c"/></g></g></g><g fill="#2b0f1e"><text x="80" y="122" font-size="20" font-weight="700">House of Stairs</text><text x="720" y="122" text-anchor="end" font-size="18">Rooms  Visit</text><g font-size="42" font-weight="700"><text x="80" y="216">Stay a</text><text x="80" y="260">little</text><text x="80" y="304">higher.</text></g><rect x="80" y="334" width="150" height="50" rx="25"/></g><text x="155" y="366" text-anchor="middle" font-size="19" font-weight="700" fill="#fff3e0">Book a room</text>`}
-];
-const $=s=>document.querySelector(s),stage=$('#stage'),rail=$('#rail'),bio=$('#in'),grip=$('#grip'),pop=$('#pop'),tip=$('#tip'),box=$('#box'),intro=document.createElement('div');
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const size=i=>{const p=work[i-1];return p?`${p.x||0} ${p.y||0} ${p.w} ${p.h}`:'-142 0 924 520'};
-const use=i=>`<svg viewBox="${size(i)}" aria-hidden="true">${work[i-1]?.video?`<image href="${work[i-1].poster}" width="100%" height="100%"/>`:`<use href="#a${i}"/>`}</svg>`;
-const film=p=>`<video src="${p.video}" poster="${p.poster}" muted loop playsinline preload="metadata"></video>`;
-stage.insertAdjacentHTML('beforeend',work.map((p,i)=>`<section data-i="${i+1}"><button class="art" type="button" aria-label="View ${p.name} full screen">${p.video?film(p):`<svg viewBox="${size(i+1)}"><g id="a${i+1}">${p.art}</g></svg>`}</button><div class="cap"><h2>${p.section}</h2><a class="all" href="${p.link||all}" target="_blank" rel="noopener">View All Projects</a><p class="nm">©2027</p></div></section>`).join(''));
-rail.innerHTML=[0,...work].map((p,i)=>`<button type="button" aria-label="${p?p.section:'Introduction'}">${use(i)}</button>`).join('');
-$('#idx').innerHTML=['Introduction',...work.map(p=>p.section)].map(n=>`<button type="button">${n}</button>`).join('');const idx=[...$('#idx').children];
-const secs=[...stage.children],thumbs=[...rail.children];let now=0;
-const go=i=>secs[Math.max(0,Math.min(secs.length-1,i))].scrollIntoView({behavior:calm?'auto':'smooth'});
-/* Films play only while they are on screen */
-const films=[...stage.querySelectorAll('video')];
-const roll=()=>films.forEach(v=>v.seen&&!calm&&!box.open?v.play().catch(()=>{}):v.pause());
-const watch=new IntersectionObserver(es=>{es.forEach(e=>e.target.seen=e.isIntersecting);roll()},{root:stage,threshold:.35});
-films.forEach(v=>watch.observe(v));
-const mark=i=>{now=i;secs.forEach((s,k)=>s.classList.toggle('on',k===i));[thumbs,idx].forEach(l=>l.forEach((t,k)=>k===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current')))};
-mark(0);
-const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(+e.target.dataset.i)}),{root:stage,rootMargin:innerWidth>700?'-49% 0px -49% 0px':'-20% 0px -79% 0px'});
-secs.forEach(s=>seen.observe(s));
-thumbs.forEach((t,i)=>{t.onclick=()=>go(i);t.onmouseenter=()=>{const b=t.getBoundingClientRect();tip.textContent=t.getAttribute("aria-label");tip.style.top=b.top+b.height/2+'px';tip.style.display='block'};t.onmouseleave=()=>tip.style.display='none'});
-idx.forEach((t,i)=>t.onclick=()=>{if(innerWidth<1000)open(false);go(i)});
+{id:'one-motor',tags:['Branding'],name:'One Motor Group',line:'A bold, professional identity for a car dealership group.',type:'Branding',title:'One stop, one strong identity.',hero:['om-bento','#000'],
+ blocks:[['text','One Motor Group sells new and used vehicles and looks after finance and aftercare too. The identity had to look bold and professional, and say trust, reliability and modern service to a wide range of customers.'],['row','617/853','om-blue','om-white'],['text','A wide, steady logo and one strong blue carry across everything, from a key ring to a shipping container.'],['row','624/418','om-keys','om-ship'],['panel','one-motor','#e1e1e1']],did:['Logo','Brand colours','Posters','Merchandise']},
+{id:'cosyoung',tags:['Branding'],name:'Cosyoung',line:'A clean, youthful logo for affordable skincare.',type:'Logo design',title:'Young, fresh and easy to trust.',hero:['cy-bento','#fff',1],
+ blocks:[['text','Cosyoung makes modern, affordable skincare for young adults. The logo needed to feel clean and youthful without becoming too playful, and work on packaging, online and in shops.'],['panel','cosyoung','#fff'],['row','359/256','cy-smile','cy-colour'],['text','The smile under the last letter became the brand’s signature, and each product line has its own colour.'],['row','359/322','cy-tube','cy-type']],did:['Logo','Colour system','Typography','Brand visuals']},
+{id:'inne',tags:['Social'],name:'Inne Pet Food',line:'Social posts for a raw and fresh pet food range.',type:'Social media',title:'Real food, very keen cats.',hero:['in-grid','#fff',1],
+ blocks:[['text','A set of social posts for Inne cat food, covering product launches, ingredients and simple care tips for cat owners.'],['panel','inne','#1a1614'],['row','1','in-a','in-b','in-c','in-d']],did:['Social posts','Product visuals','Layout']},
+{id:'lazzo',tags:['Social'],name:'Lazzo Home Living',line:'Calm, simple posts that let the sofas talk.',type:'Social media',title:'Home is a feeling.',hero:['lz-grid','#fff',1],
+ blocks:[['text','Social posts for a sofa brand. Quiet colours and plenty of space keep the attention on shape, fabric and leather.'],['panel','lazzo','#808080'],['row','1','lz-a','lz-b','lz-c','lz-d']],did:['Social posts','Art direction','Layout']},
+{id:'merit-farm',tags:['Packaging and Merch', 'Illustration'],name:'Merit Farm',line:'Fresh chicken packs with a friendly farm scene.',type:'Packaging',title:'Fresh from a friendly farm.',hero:['mf-packs','#dbe2bc',1],
+ blocks:[['text','Packaging for whole fresh chicken. A small illustrated farm runs along the bottom, and the clear window lets shoppers see exactly what they are buying.'],['row','556/853','mf-front','mf-back']],did:['Packaging design','Illustration','Print artwork']},
+{id:'hivetown',tags:['E - Commerce'],name:'Hivetown',line:'An online store for honey sparkling drinks.',type:'E - Commerce',title:'A sparkling drink with a very happy bee.',hero:['hv-banner'],light:1,
+ blocks:[['text','Banners and product images for Hivetown’s Acacia Honey Sparkling Drink. The bee mascot explains the benefits and links every page of the store.'],['full','hv-bee'],['panel','hv-shelf','#fff'],['full','hv-laptop']],did:['Store banners','Product images','Infographics','Listing design']},
+{id:'merit-kitchen',tags:['Illustration', 'E - Commerce', 'Packaging and Merch'],name:'Merit Kitchen',line:'An illustrated rider for a free delivery offer.',type:'Illustration',title:'Chick this out.',hero:['mk-rider'],light:1,
+ blocks:[['text','Warm yellow, deep red and a cast of hand-drawn characters give Merit Kitchen one cheerful look across its offers, store pages, packs and festive prints.'],['full','mk-packs'],['row','674/358','mk-store','mk-july'],['full','mk-red'],['panel','mk-page','#f3dfa6']],did:['Illustration','Store design','Packaging','Red packets']},
+{id:'supernomms',tags:['Social'],name:'Supernomms',line:'Loud, crunchy posts for fried chicken fans.',type:'Social media',title:'Too big to handle.',hero:['sn-grid','#fff',1],
+ blocks:[['text','Social posts for a fried chicken brand. Bright green and orange, playful lettering and close-up food make every offer easy to spot.'],['panel','supernomms','#2d6a4a'],['row','1','sn-a','sn-b','sn-c','sn-d']],did:['Social posts','Promotions','Layout']},
+{id:'bugaboo',tags:['Campaigns and Events'],name:'TCE Baby Expo x Bugaboo',line:'A stroller giveaway for lucky families.',type:'Campaign',title:'Three strollers, three animals.',hero:['bg-trio'],
+ blocks:[['text','TCE Baby Expo and Bugaboo teamed up to give strollers away to lucky families. Each stroller became a collectable stamp, with a pattern drawn from the animal in its name.'],['row','521/767','bg-red','bg-yellow','bg-blue']],did:['Campaign visuals','Pattern design','Posters']},
+{id:'so-smart',tags:['Illustration'],name:'So Smart',line:'Hand-drawn posters for a convenience store.',type:'Poster design',title:'Helpful hands, all day and night.',hero:['ss-deck'],light:1,
+ blocks:[['text','So Smart runs convenience stores with no staff, open day and night. Simple drawn hands add a human touch to its posters, offers and company slides.'],['row','418/591','ss-open','so-smart','ss-ice'],['panel','ss-merdeka','#fff']],did:['Posters','Illustration','Presentation design']},
+{id:'tit-tar-man',tags:['Packaging and Merch', 'Illustration'],name:'Tit Tar Man',line:'A set of illustrated red packets.',type:'Packaging',title:'Good luck, in six drawings.',hero:['tt-set','#6c2b29'],
+ blocks:[['text','A Lunar New Year red packet set for a bone setting specialist. Each packet puts the same smiling character in a different festive scene.'],['full','tt-envelope'],['panel','tit-tar-man','#6c2b29']],did:['Illustration','Red packets','Print artwork']},
+{id:'tce-totes',tags:['Packaging and Merch'],name:'TCE Baby Expo',line:'Tote bags for the 2023 expo.',type:'Merchandise',title:'Bags that leave the expo with you.',hero:['tc-bags','#f0f0f0',1],
+ blocks:[['text','Tote bags and tumblers for TCE Baby Expo, made to be useful long after the weekend is over.'],['row','428/532','tc-couple','tc-family'],['row','306/459','tc-a','tc-b'],['row','372/415','tc-cup','tc-draw','tc-cup2']],did:['Tote bags','Tumblers','Illustration']},
+{id:'vespa',tags:['Video'],name:'Vespa',line:'Short edits of scooters out on the street.',type:'Video editing',title:'Out on the street.',hero:['vs-trio'],
+ blocks:[['text','Short video edits for Vespa. These are stills from the films.'],['panel','vespa','#33383a'],['row','425/640','vs-grey','vs-red']],did:['Video editing','Short films']},
+{id:'hivetown-booth',tags:['Campaigns and Events'],name:'Hivetown on tour',line:'A sampling booth with banners, flags and coolers.',type:'Event',title:'A booth you can spot from far away.',hero:['hb-out','#f0e8d3',1],
+ blocks:[['text','Sampling booths for Hivetown, one for outdoor events and one for indoors. The same bee, honeycomb and yellow run through the tent, counter, coolers, banners and flag.'],['panel','hb-in','#f0e8d3']],did:['Booth design','Banners and flags','Event visuals']}];
+const brands=['One Motor Group','Cosyoung','Meraki Themeworks','Madaway','Inne Pet Food','Lazzo Home Living','Supernomms','Vespa','TCE Baby Expo','TCE Wedding Expo','PChome Sea','Hivetown','Merit Kitchen','Merit Farm','So Smart','Tit Tar Man'];
+const $=s=>document.querySelector(s),arrow='<svg viewBox="0 0 26 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 8h25M18 1l7 7-7 7"/></svg>';
+const card=(p,i)=>`<a href="#${p.id}"><div class="pic"><img src="${p.id}.jpg" alt="" width="900" height="1080" ${i>1?'loading="lazy"':''}></div><h2>${p.name}</h2><p>${p.line}</p>${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</a>`;
+$('#grid').innerHTML=work.slice(0,6).map(card).join('');
+/* Work page: filter buttons, eight projects first, then Show More */
+const kinds=['All','Branding','Social','E - Commerce','Packaging and Merch','Illustration','Campaigns and Events','Video'];let kind='All',all=false;
+$('#kinds').innerHTML=kinds.map(k=>`<button type="button">${k}</button>`).join('');
+const fill=()=>{const l=kind==='All'?work:work.filter(p=>p.tags.includes(kind)),cut=kind==='All'&&!all;
+$('#every').innerHTML=(cut?l.slice(0,8):l).map(card).join('');$('#all').hidden=!cut;[...$('#kinds').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===kind))};
+$('#kinds').onclick=e=>{const b=e.target.closest('button');if(b){kind=b.textContent;all=false;fill()}};
+$('#all').onclick=()=>{all=true;fill();$('#every').children[8].focus({preventScroll:true})};fill();
+$('#names').innerHTML=brands.map(b=>`<li>${b}</li>`).join('');
 
-const open=v=>{document.body.classList.toggle('open',v);bio.inert=!v;grip.setAttribute('aria-expanded',v);grip.setAttribute('aria-label',v?'Close bio':'Open bio');pop.style.display='none'};
-const isOpen=()=>document.body.classList.contains('open');
-open(false);
-grip.onclick=()=>open(!isOpen());$('#hint').onclick=$('#more').onclick=()=>open(true);
-stage.addEventListener('click',e=>{if(isOpen()&&innerWidth<1000&&e.target.id!=='more'){open(false);e.stopPropagation();e.preventDefault()}},true);
 
-/* Words in the bio preview a piece on hover and jump to it on click */
-document.querySelectorAll('[data-p]').forEach(b=>{const i=+b.dataset.p;
-const show=()=>{const r=b.getBoundingClientRect();pop.innerHTML=use(i);pop.style.display='block';pop.style.left=Math.min(r.left,innerWidth-236)+'px';pop.style.top=(r.top>180?r.top-168:r.bottom+10)+'px'},hide=()=>pop.style.display='none';
-b.onmouseenter=b.onfocus=show;b.onmouseleave=b.onblur=hide;
-b.onclick=()=>{hide();if(innerWidth<1000)open(false);go(i)}});
+/* A project page */
+const page=p=>{const next=work[(work.indexOf(p)+1)%work.length],[h,bg,lt]=p.hero,light=lt||p.light,alt=p.name+', '+p.type.toLowerCase(),
+img=f=>`<img src="${f}.jpg" alt="${alt}" loading="lazy">`,dark=c=>{const n=c.length<5?[...c.slice(1)].map(x=>parseInt(x+x,16)):[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return n[0]*.3+n[1]*.59+n[2]*.11<110},
+shade=c=>dark(c)?'data-dark':'';
+return `<section class="hero${bg?' fit':''}" ${light?'':'data-dark'} style="background:${bg||'#ddd'}"><img src="${h}.jpg" alt="${alt}"></section>
+<section class="head"><div class="in"><span class="tag">${p.type}</span><h1 tabindex="-1">${p.title}</h1><dl><div><dt>Type</dt><dd>${p.type}</dd></div><div><dt>Client</dt><dd>${p.name.replace(' on tour','')}</dd></div><div><dt>Design</dt><dd>April</dd></div></dl></div></section>`+
+p.blocks.map(([k,a,...r])=>k=='text'?`<section class="text"><div class="in"><p class="big">${a}</p></div></section>`:k=='full'?`<section class="full">${img(a)}</section>`:k=='panel'?`<section class="panel" ${shade(r[0])} style="background:${r[0]}">${img(a)}</section>`:`<section class="row ${r.length>3?'four':''}" style="--n:${r.length};--r:${a}"><div class="in">${r.map(img).join('')}</div></section>`).join('')+
+`<section class="did"><div class="in"><a href="#contact">Get in touch</a><div><h2>What I did on this project...</h2><ul>${p.did.map(d=>`<li>${d}</li>`).join('')}</ul></div></div></section>
+<a class="next" href="#${next.id}"><div class="in"><span>Next project: ${next.name}</span>${arrow}</div></a>`};
 
-secs.slice(1).forEach((s,i)=>s.querySelector('.art').onclick=()=>{const p=work[i],b=box.querySelector('button');b.innerHTML=p.video?film(p):use(i+1);box.showModal();b.querySelector('video')?.play().catch(()=>{});roll()});
-box.onclick=()=>box.close();box.onclose=()=>{box.querySelector('button').innerHTML='';roll()};
-addEventListener('keydown',e=>{if(box.open)return;if(e.key==='Escape')open(false);
-if(e.target.closest('#in'))return;
-const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(now+d)}});
-addEventListener('pointermove',e=>{const r=$('#pup').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,l=Math.hypot(x,y)||1,m=Math.min(7,l/20);$('#pup').setAttribute('transform',`translate(${x/l*m} ${y/l*m})`)});
+const menu=v=>{document.body.classList.toggle('on',v);$('#open').setAttribute('aria-expanded',v);(v?$('#shut'):$('#open')).focus({preventScroll:true})};
+$('#open').onclick=()=>menu(true);$('#shut').onclick=$('#dimmer').onclick=()=>menu(false);
+document.querySelectorAll('#menu nav a').forEach(a=>a.onclick=()=>menu(false));
+addEventListener('keydown',e=>{if(!document.body.classList.contains('on'))return;if(e.key==='Escape')menu(false);
+if(e.key==='Tab'){const f=[...document.querySelectorAll('#menu button,#menu a')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 
-/* Opening: the work is dealt into a pile, then clears. Click to skip. */
-if(!calm){intro.id='intro';intro.innerHTML=[8,7,6,5,4,3,2,1,0].map((i,k)=>use(i).replace('<svg',`<svg style="--r:${[-9,7,-5,10,-7,4,-3,6,0][k]}deg;animation-delay:${k*.11}s"`)).join('')+'<p>Loading<br><span id="pct">0%</span></p><p>©2027</p>';document.body.append(intro);
-const bye=()=>{intro.classList.add('bye');setTimeout(()=>intro.remove(),450)};intro.onclick=bye;setTimeout(bye,2100);
-const t0=performance.now(),tick=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1800));intro.querySelector('#pct').textContent=Math.round(k*100)+'%';if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+/* The name and menu turn black over light sections */
+const top=$('header'),tint=()=>{const el=[...document.querySelectorAll('#home:not([hidden]) section,#case:not([hidden])>*,footer')].find(e=>{const b=e.getBoundingClientRect();return b.top<=44&&b.bottom>44});
+top.classList.toggle('ink',!!el&&(el.closest('#case')?!el.hasAttribute('data-dark'):['show','brands'].includes(el.id)))};
+addEventListener('scroll',tint,{passive:true});addEventListener('resize',tint);
+
+/* Three views share one address: the home page, #work, and #project-name. Back returns to where you were */
+const view={home:$('#home'),work:$('#work'),case:$('#case')},spot={home:0,work:0};let on='home',now='',byClick=false;
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))byClick=true});
+addEventListener('scroll',()=>{if(on in spot&&!moving)spot[on]=scrollY},{passive:true});
+let moving=false;
+const jump=y=>scrollTo({top:y,behavior:'instant'});
+const show=v=>{on=v;for(const k in view)view[k].hidden=k!==v};
+const route=first=>{const id=location.hash.slice(1),p=work.find(w=>w.id===id),click=byClick||first;byClick=false;
+if(id==='contact'&&!first)return tint();
+const to=p?'case':id==='work'?'work':'home',same=to===on&&(!p||now===id);if(same&&!(first&&p))return tint();
+moving=true;now=p?id:'';if(p)view.case.innerHTML=page(p);show(to);if(!p)view.case.innerHTML='';
+document.title=p?p.name+' | April':to==='work'?'Work | April':'April portfolio';
+const t=to==='home'&&click&&id&&document.getElementById(id);t?t.scrollIntoView({behavior:'instant'}):jump(p||click?0:spot[to]);
+if(!first&&click&&to!=='home')view[to].querySelector('h1').focus({preventScroll:true});
+requestAnimationFrame(()=>{moving=false;if(on in spot)spot[on]=scrollY;tint()})};
+addEventListener('hashchange',()=>route());route(true);
+
+/* The collage pieces drift at different speeds as you scroll */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const desk=$('#desk'),bits=[...desk.children];let q=0;
+const drift=()=>{q=0;const r=desk.getBoundingClientRect(),d=r.top+r.height/2-innerHeight/2;if(Math.abs(d)<innerHeight*1.5)bits.forEach(b=>b.style.transform=`translateY(${(d*b.dataset.k).toFixed(1)}px)`)};
+addEventListener('scroll',()=>{q||(q=requestAnimationFrame(drift))},{passive:true});addEventListener('resize',drift);drift()}
 }
 </script>
 </body>
