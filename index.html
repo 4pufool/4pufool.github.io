@@ -32,7 +32,7 @@ header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:spac
 header.ink{mix-blend-mode:normal;color:#000}
 header>*{pointer-events:auto;min-height:44px;display:flex;align-items:center}
 </style>
-<header><a href="#top">My Creative Playground</a><button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<header><a href="#top">APRIL&reg;&#xFE0E;</a><button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
 
 <style>
 h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-width:22ch;text-wrap:balance}
@@ -50,10 +50,18 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 #shy .tag{position:absolute;left:50%;top:11svh;translate:-50% 0;margin:0;padding:3px 14px;font-size:14px;line-height:1.4}
 #shy p{position:absolute;left:var(--gut);right:var(--gut);top:50%;translate:0 -50%;font-size:var(--f);font-weight:500;line-height:.98;letter-spacing:-.03em;white-space:nowrap}
 #shy .row{display:grid;grid-template-columns:1fr 1fr;column-gap:43.5svh}#shy .l{justify-self:end}#shy .r{justify-self:start}
+@media(min-aspect-ratio:9/10){#shy .row{translate:.17em 0}#shy .row+.row{translate:-.0595em 0}}
 #shy .l,#shy .r{display:inline-flex;align-items:center;will-change:transform}
 
 @media(max-aspect-ratio:9/10){.gs #shy{--f:min(17.6vw,(50svh - var(--half) - 60px)/1.6)}#shy p{top:auto;bottom:calc(50% + var(--half) - .3em);translate:none}#shy .row{display:flex;justify-content:center;column-gap:0}#shy .l,#shy .r{justify-self:auto}#shy .tag{top:auto;bottom:calc(50% + var(--half) - .3*var(--f) + 2*var(--f) + 3px)}}
 @media(max-aspect-ratio:9/10) and (max-height:700px){#shy .tag{display:none}}
+#shy .l,#shy .r{clip-path:inset(0 -.3em)}
+#shy i{display:inline-block;font-style:normal;transition:transform .6s cubic-bezier(.7,0,.2,1) calc(var(--n)*35ms)}
+#shy .hey{font-size:calc(var(--f)*1.42)}#shy .hey i{transform:translateY(105%)}
+.hello #shy .hey i{transform:none}.hello #shy p:not(.hey) i{transform:translateY(-105%)}
+@media(min-aspect-ratio:9/10){#shy p:not(.hey) .row:first-child .r{margin-left:-.165em}
+#shy .hey .row{translate:0 0;column-gap:43.5svh}#shy .hey .l{margin-right:.03em}#shy .hey .l i:first-child{margin-right:.05em}#shy .hey .r{margin-left:-.05em}#shy .hey .r i+i{margin-left:-.03em}}
+@media(max-aspect-ratio:9/10){#shy .hey{font-size:calc(var(--f)*1.5);bottom:calc(50% + var(--half) - .2em)}}
 .gs #desk.popped #shy{visibility:hidden}
 #home.solo>:not(#work){display:none!important}
 .gs{--run:230svh;--hold:45svh}
@@ -70,7 +78,7 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 </style>
 <main id="home">
 <section id="show" aria-label="Hello"><div id="desk">
-<div id="shy"><span class="tag">SAY HI</span><p aria-label="April ©Portfolio"><span class="row" aria-hidden="true"><span class="l">APR</span><span class="r">IL&copy;&#xFE0E;</span></span><span class="row" aria-hidden="true"><span class="l">PORT</span><span class="r">FOLIO</span></span></p></div>
+<div id="shy"><span class="tag">SAY HI</span><p aria-label="Design Archive"><span class="row" aria-hidden="true"><span class="l"><i style="--n:0">D</i><i style="--n:1">E</i><i style="--n:2">S</i></span><span class="r"><i style="--n:3">I</i><i style="--n:4">G</i><i style="--n:5">N</i></span></span><span class="row" aria-hidden="true"><span class="l"><i style="--n:1">A</i><i style="--n:2">R</i><i style="--n:3">C</i></span><span class="r"><i style="--n:4">H</i><i style="--n:5">I</i><i style="--n:6">V</i><i style="--n:7">E</i></span></span></p><p class="hey" aria-hidden="true"><span class="row"><span class="l"><i style="--n:0">H</i><i style="--n:1">E</i></span><span class="r"><i style="--n:2">L</i><i style="--n:3">L</i><i style="--n:4">O</i></span></span></p></div>
 <canvas id="gum" tabindex="0" role="img" aria-label="Glossy character with four braids who looks towards your cursor and blows a bubblegum bubble as you scroll"></canvas>
 </div></section>
 

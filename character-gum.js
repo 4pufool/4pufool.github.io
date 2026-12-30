@@ -251,7 +251,7 @@ function start() {
   const overHi = (x, y, pad) => { if (mode !== 'scene' || gum.amt > .03 || document.body.classList.contains('on')) return false; const b = hi && hi.getBoundingClientRect();
     if (b && b.width) return x > b.left-pad && x < b.right+pad && y > b.top-pad && y < b.bottom+pad;
     const c = cv.getBoundingClientRect(); return pad > 9 && c.width > 0 && Math.abs(x - c.left - W/2) < 190*S && Math.abs(y - c.top - H/2 - OY*S) < 240*S; };   // no button on very small screens: tap her instead
-  const hover = v => { if (v !== skins.on) { skins.on = v; document.documentElement.style.cursor = v && !skins.tap ? 'pointer' : ''; wake(); } };
+  const hover = v => { if (v !== skins.on) { skins.on = v; document.documentElement.classList.toggle('hello', v); document.documentElement.style.cursor = v && !skins.tap ? 'pointer' : ''; wake(); } };
   addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') skins.down = [e.clientX, e.clientY]; });
   addEventListener('pointerup', e => { const d = skins.down; skins.down = null; if (!d || Math.hypot(e.clientX-d[0], e.clientY-d[1]) > 12) return; const v = overHi(e.clientX, e.clientY, 12) && !skins.on; skins.tap = v; hover(v); });   // tap: change, tap again or elsewhere: change back
   cv.addEventListener('keydown', e => { if (e.key === 'Enter') { skins.tap = !skins.on; hover(!skins.on); } });
