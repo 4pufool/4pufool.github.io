@@ -152,6 +152,7 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 #connect .btns,#connect ul{position:relative;z-index:3;width:fit-content;margin-inline:auto}
 #stuck{position:absolute;inset:0;z-index:1;pointer-events:none}
 #stuck .stk{width:clamp(150px,17vw,290px);translate:-50% -50%;animation:stick .45s cubic-bezier(.3,1.7,.5,1) both}
+@media(max-width:700px){#stuck .stk{width:98px}#connect .btns{gap:7px}#connect .pill{min-height:30px;padding:0 12px;font-size:11.5px}}
 @keyframes stick{from{transform:scale(1.7);opacity:0}}
 #ring{position:absolute;left:0;top:0;z-index:4;margin:26px 0 0;pointer-events:none;mix-blend-mode:difference;color:#fff;font-size:13px;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .2s}
 #ring.on{opacity:1}#ring.rest{left:0;right:0;top:auto;bottom:16px;margin:0;text-align:center}
@@ -294,7 +295,7 @@ box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;last=[e
 box.addEventListener('pointerleave',()=>{last=null;ring.classList.remove('on')});addEventListener('scroll',at,{passive:true});
 if(matchMedia('(pointer:coarse)').matches){ring.textContent='Tap to stick';ring.classList.add('on','rest')}
 box.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=box.getBoundingClientRect(),d=document.createElement('div');
-d.innerHTML=`<svg class="stk" style="left:${Math.min(Math.max(e.clientX-r.left,72),r.width-72)/r.width*100}%;top:${Math.min(e.clientY-r.top,r.height-24)/r.height*100}%;rotate:${Math.round(Math.random()*30-15)}deg"><use href="#k-${kinds[n++%kinds.length]}"/></svg>`;
+d.innerHTML=`<svg class="stk" style="left:${Math.min(Math.max(e.clientX-r.left,50),r.width-50)/r.width*100}%;top:${Math.min(e.clientY-r.top,r.height-24)/r.height*100}%;rotate:${Math.round(Math.random()*30-15)}deg"><use href="#k-${kinds[n++%kinds.length]}"/></svg>`;
 stuck.append(d.firstChild);if(stuck.children.length>3)stuck.firstChild.remove();if(ring.classList.contains('rest'))ring.classList.remove('on')})}
 
 /* The bubble transition needs motion and WebGL; without them the page is simply still */
