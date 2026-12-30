@@ -184,9 +184,57 @@ body:has(#case:not([hidden])) header{mix-blend-mode:normal}
 #case .row img{width:100%;height:100%;object-fit:cover;aspect-ratio:var(--r)}
 #case .text{padding-top:clamp(56px,8vw,130px);padding-bottom:clamp(56px,8vw,130px)}
 #case .text .big{max-width:30ch}
+#case .anim{padding:clamp(28px,5vw,80px) 0}#case .cosy{max-width:none;margin:0}
+.cosy{container-type:size;aspect-ratio:1316/528.4;position:relative;overflow:hidden}
+.cosy>div{position:absolute;inset:0;--blue:#007bff;--blue-tint:#1284ff;--loop:6s;--step:90ms;--hit:1.27s;--u:calc(100cqw/1316);--dx:11.57;--dy:9.2;
+background:conic-gradient(var(--blue) 25%,var(--blue-tint) 0 50%,var(--blue) 0 75%,var(--blue-tint) 0) 0 0/10% 25%}
+.cosy svg{position:absolute;left:calc(50cqw + var(--u)*(var(--dx) - 281));top:calc(50cqh + var(--u)*(var(--dy) - 78));display:block;width:calc(var(--u)*562);height:auto;overflow:visible;fill:#fff;fill-rule:evenodd}
+@media(max-width:700px){.cosy{aspect-ratio:921.2/528.4}.cosy>div{--u:calc(100cqw/921.2);background-size:14.2857% 25%}}
+.cosy .word,.cosy .letters,.cosy .g,.cosy .swing,.cosy .pen,.cosy .grow{animation:var(--loop) infinite both cubic-bezier(.4,0,.3,1);transform-box:view-box}
+.cosy .pen{fill:none;stroke:#fff;stroke-width:26;stroke-linecap:round;animation-name:cy-pen}
+@keyframes cy-pen{
+  0%,1.5%{stroke-dasharray:0 3;stroke-dashoffset:.11;animation-timing-function:cubic-bezier(.45,.05,.3,1)}
+  20%,100%{stroke-dasharray:1.3 3;stroke-dashoffset:.1}
+}
+.cosy .swing{transform-origin:483.5px 68.7px;animation-name:cy-swing}
+@keyframes cy-swing{
+  0%,5%{transform:rotate(-290deg);animation-timing-function:cubic-bezier(.4,.1,.2,1)}
+  25%  {transform:rotate(0)}
+  28%  {transform:rotate(0);animation-timing-function:cubic-bezier(.45,0,.2,1)}
+  36%  {transform:rotate(94deg)}
+  41%  {transform:rotate(88deg);animation-timing-function:cubic-bezier(.6,0,.6,1)}
+  47%  {transform:rotate(-17deg)}
+  51%  {transform:rotate(8deg)}
+  55%  {transform:rotate(-3deg)}
+  59%,100%{transform:rotate(0)}
+}
+.cosy .grow{fill:none;stroke:#fff;stroke-width:19;stroke-linecap:round;animation-name:cy-grow}
+@keyframes cy-grow{
+  0%,5%{stroke-dasharray:0 2;stroke-dashoffset:.12;animation-timing-function:cubic-bezier(.4,0,.4,1)}
+  22%,100%{stroke-dasharray:1.2 2;stroke-dashoffset:.1}
+}
+.cosy .word{animation-name:cy-slide}
+@keyframes cy-slide{
+  0%,42.5%{transform:translateX(-214px);animation-timing-function:cubic-bezier(.45,0,.2,1)}
+  52%  {transform:translateX(5px)}
+  56.5%,86%{transform:translateX(0);animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  95%,100%{transform:translateX(-214px)}
+}
+.cosy .letters{animation-name:cy-letters}
+@keyframes cy-letters{
+  0%,44%{transform:translateX(440px);animation-timing-function:cubic-bezier(.35,0,.15,1)}
+  58%,85.5%{transform:translateX(0);animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  94.5%,100%{transform:translateX(440px)}
+}
+.cosy .g{transform-origin:483.5px 98.4px;animation-name:cy-leave}
+@keyframes cy-leave{
+  0%,95%{transform:translateY(0) scale(1)}
+  96.5%{transform:translateY(-4px) scale(1.03);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+  99.6%,100%{transform:translateY(22px) scale(0)}
+}
 #case h1 .one{white-space:nowrap}@media(max-width:700px){#case h1:has(.one){font-size:min(30px,6.4vw)}}
 #case .notes{padding-top:clamp(20px,3vw,48px);padding-bottom:clamp(64px,9vw,150px)}
-#case .head:has(+.panel) dl{margin-bottom:0}#case .panel+.notes{padding-top:clamp(20px,2vw,32px)}
+#case .head:has(+.anim) dl{margin-bottom:0}#case .anim+.notes{padding-top:clamp(20px,2vw,32px)}
 #case .row+.notes{padding-top:clamp(64px,9vw,150px)}
 #case .notes .in{display:grid;gap:clamp(40px,4.6vw,76px)}
 #case .notes .in>div{margin-left:50.5%;max-width:37.5vw}
@@ -230,8 +278,8 @@ footer .low{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40
 const work=[
 {id:'one-motor',tags:['Branding'],name:'One Motor Group',line:'A bold, professional identity for a car dealership group.',type:'Branding',title:'One stop, one strong identity.',hero:['om-bento','#000'],
  blocks:[['text','One Motor Group sells new and used vehicles and looks after finance and aftercare too. The identity had to look bold and professional, and say trust, reliability and modern service to a wide range of customers.'],['row','617/853','om-blue','om-white'],['text','A wide, steady logo and one strong blue carry across everything, from a key ring to a shipping container.'],['row','624/418','om-keys','om-ship'],['panel','one-motor','#e1e1e1']],did:['Logo','Brand colours','Posters','Merchandise']},
-{id:'cosyoung',tags:['Branding'],name:'Cosyoung',line:'A clean, youthful logo for affordable skincare.',type:'Visual Brand Identity',industry:'Beauty and Skincare',title:'<span class="one">Young at heart, bold by design</span>',hero:['cy-bento','#fff',1],
- blocks:[['panel','cosyoung','#fff'],['notes',['01 / Brand Overview','Cosyoung brings a fresh and expressive perspective to beauty, celebrating youth, confidence and individuality through a bold, colourful and approachable visual identity.']],['row','359/256','cy-smile','cy-colour'],['notes',['02 / The Creative Idea','The idea was to capture the spirit of being young through a visual identity that feels confident without being too serious. A rounded wordmark with a hidden smile introduces warmth and personality, while vibrant colours and playful checkerboard patterns create a sense of energy, movement and self-expression.']],['row','359/322','cy-tube','cy-type']],did:['Logo','Typography','Colour','Brand patterns']},
+{id:'cosyoung',tags:['Branding'],name:'Cosyoung',line:'A bold, playful identity for everyday skincare.',type:'Visual Brand Identity',industry:'Beauty and Skincare',title:'<span class="one">Young at heart, bold by design</span>',hero:['cy-bento','#fff',1],
+ blocks:[['anim'],['notes',['01 / Brand Overview','Cosyoung brings a fresh and expressive perspective to beauty, celebrating youth, confidence and individuality through a bold, colourful and approachable visual identity.']],['row','359/256','cy-smile','cy-colour'],['notes',['02 / The Creative Idea','The idea was to capture the spirit of being young through a visual identity that feels confident without being too serious. A rounded wordmark with a hidden smile introduces warmth and personality, while vibrant colours and playful checkerboard patterns create a sense of energy, movement and self-expression.']],['row','359/322','cy-tube','cy-type']],did:['Logo','Typography','Colour','Brand patterns']},
 {id:'inne',tags:['Social'],name:'Inne Pet Food',line:'Social posts for a raw and fresh pet food range.',type:'Social media',title:'Real food, very keen cats.',hero:['in-grid','#fff',1],
  blocks:[['text','A set of social posts for Inne cat food, covering product launches, ingredients and simple care tips for cat owners.'],['panel','inne','#1a1614'],['row','1','in-a','in-b','in-c','in-d']],did:['Social posts','Product visuals','Layout']},
 {id:'lazzo',tags:['Social'],name:'Lazzo Home Living',line:'Calm, simple posts that let the sofas talk.',type:'Social media',title:'Home is a feeling.',hero:['lz-grid','#fff',1],
@@ -273,7 +321,7 @@ img=f=>`<img src="${f}.jpg" alt="${alt}" loading="lazy">`,dark=c=>{const n=c.len
 shade=c=>dark(c)?'data-dark':'';
 return `<section class="hero${bg?' fit':''}" ${light?'':'data-dark'} style="background:${bg||'#ddd'}"><img src="${h}.jpg" alt="${alt}"></section>
 <section class="head"><div class="in"><span class="tag">${p.type}</span><h1 tabindex="-1">${p.title}</h1><dl>${[['Client',p.name.replace(' on tour','')],['Type',p.type],['Industry',p.industry],['Scope of Work',p.scope]].map(([k,v])=>v?`<div><dt>${k}</dt><dd>${v}</dd></div>`:'').join('')}</dl></div></section>`+
-p.blocks.map(([k,a,...r])=>k=='notes'?`<section class="notes"><div class="in">${[a,...r].map(([t,x])=>`<div><h2>${t}</h2><p>${x}</p></div>`).join('')}</div></section>`:k=='text'?`<section class="text"><div class="in"><p class="big">${a}</p></div></section>`:k=='full'?`<section class="full">${img(a)}</section>`:k=='panel'?`<section class="panel" ${shade(r[0])} style="background:${r[0]}">${img(a)}</section>`:`<section class="row ${r.length>3?'four':''}" style="--n:${r.length};--r:${a}"><div class="in">${r.map(img).join('')}</div></section>`).join('')+
+p.blocks.map(([k,a,...r])=>k=='anim'?`<section class="anim"><div class="in cosy"><div><svg viewBox="0 0 562 156" role="img" aria-label="cosyoung"><defs><path id="cy-n" d="M391.63 48.3C391.63 41.74 395.39 39.08 400.6 39.08C407.82 39.08 408.81 44.7 409.29 47.15C414.87 40 421.91 38.93 427.65 38.93C441.72 38.93 447 48.31 447 61.68L447 89.59C447 96.48 442.67 98.48 437.91 98.48C433.14 98.48 429.23 95.81 429.23 89.51L429.23 62.42C429.23 56.8 426.96 52.79 420.99 52.79C414.02 52.79 409.43 57.83 409.43 64.77L409.43 89.14C409.43 96.33 405.8 98.42 400.43 98.42C395.2 98.42 391.63 95.53 391.63 89.32Z"/><path id="cy-u" d="M330.63 47.57C330.63 42.3 333.8 39.08 339.35 39.08C344.33 39.08 348.38 41.41 348.38 48.61L348.38 75.03C348.38 82.87 351.89 84.84 356.5 84.84C363.13 84.84 367.26 79.82 367.26 72.05L367.26 49.25C367.26 42.34 370.27 39.09 376.46 39.09C381.58 39.09 385 42.07 385 46.88L385 90.38C385 96.08 381.74 98.42 376.57 98.42C371.19 98.42 368.53 95.83 367.75 90.54C364.02 96.43 356.91 98.75 352.24 98.75C338.18 98.75 330.63 92.05 330.63 74.99Z"/><path id="cy-o2" d="M293.64 38.93C312.9 38.93 324.06 50.26 324.06 68.8C324.06 87.34 312.9 98.66 293.64 98.66C274.37 98.66 263.22 87.34 263.22 68.8C263.22 50.26 274.37 38.93 293.64 38.93ZM294.03 52.26C302.1 52.26 306.31 59.13 306.31 68.74C306.31 78.34 302.1 85.22 294.03 85.22C285.96 85.22 281.76 78.34 281.76 68.74C281.76 59.13 285.96 52.26 294.03 52.26Z"/><path id="cy-y" d="M199.75 48.51L218.98 94.15L213.83 105.63C211.84 110.07 212.06 110.25 212.06 112.04C212.06 116.73 215.87 119.04 219.82 119.04C225.43 119.04 228.09 114.43 228.26 114.04L255.03 51.98C255.14 51.71 256.83 48.6 256.83 46.08C256.83 43.28 254.68 39.07 249.59 39.07C249.5 39.07 243.33 38.39 240.75 44.71L228.47 74.86L216.69 45.02C215.06 40.88 212.16 39.06 208.85 39.06C203.15 39.06 199.7 41.2 199.7 46.97C199.7 48.77 198.96 46.62 199.75 48.51Z"/><path id="cy-s" d="M192.87 57.76C193.38 46.91 184.29 39.03 171.26 39.03C160.78 39.03 149.37 44.19 149.37 55.81C149.37 66.27 158.77 69.59 162.32 70.76C176.64 75.49 181.78 74.98 181.78 81.95C181.78 85.43 177.54 88.13 172.02 88.13C166.73 88.13 161.77 85.22 160.95 80L148.47 80C149.18 91.77 160.04 98.39 172.12 98.39C183.52 98.39 193.79 92.7 193.79 81.4C193.79 70.34 186.15 67.15 177.98 64.6C169.29 61.87 161.74 60.97 161.74 55.38C161.74 50.32 168.03 49.45 170.06 49.45C179.21 49.45 180.04 54.06 181.33 57.76Z"/><path id="cy-o1" d="M113.53 39.26C130.18 39.26 142.24 51.14 142.24 68.78C142.24 86.42 130.18 98.3 113.53 98.3C96.89 98.3 84.83 86.42 84.83 68.78C84.83 51.14 96.89 39.26 113.53 39.26ZM113.46 49.91C123.55 49.91 129.79 57.44 129.79 68.8C129.79 80.16 123.55 87.69 113.46 87.69C103.37 87.69 97.13 80.16 97.13 68.8C97.13 57.44 103.37 49.91 113.46 49.91Z"/><path id="cy-c" d="M78.29 58.37C76.35 47.23 66.72 39.18 52.79 39.18C35.43 39.18 24.86 51.29 24.86 68.26C24.86 85.55 34.4 98.32 53.16 98.32C64.16 98.32 74.93 92.41 78.5 79.29L65.59 79.29C62.91 85.88 57.79 88.12 52.8 88.12C42.75 88.12 37.26 81 37.26 67.57C37.26 58.71 41.59 49.55 52.41 49.55C58.83 49.55 63.31 52.39 65.57 58.37Z"/><path id="cy-g" d="M482.65 38.99L508.9 38.99C510.62 38.99 514.01 40.54 514.01 44.63C514.01 48.05 511.14 50.29 507.9 50.16C512.23 56.35 513.04 61.53 513.04 68.93C513.04 87.03 501.91 98.43 483.45 98.43C464.92 98.43 453.53 87.73 453.53 67.84C453.53 51.52 463.75 38.99 482.65 38.99ZM483.31 52.25C491.31 52.25 495.24 58.33 495.24 68.61C495.24 78.88 491.31 84.96 483.31 84.96C475.31 84.96 471.38 78.88 471.38 68.61C471.38 58.33 475.31 52.25 483.31 52.25Z"/><path id="cy-smile" d="M454 110.78C454 113.97 453.88 113.78 456.37 117.58C461.56 125.5 471.42 132.46 483.99 132.46C496.56 132.46 506.42 125.5 511.61 117.58C514.1 113.78 513.99 113.97 513.99 110.78C513.99 108.41 511.65 105.02 507.75 105.02C505.26 105.02 503.31 105.92 502.1 107.73C497.27 114.96 491.18 118.55 483.99 118.55C476.8 118.55 470.71 114.96 465.88 107.73C464.67 105.92 462.72 105.02 460.23 105.02C456.33 105.02 454 108.41 454 110.78Z"/><mask id="cy-m1" maskUnits="userSpaceOnUse" x="430" y="15" width="110" height="110"><path class="pen" pathLength="1" d="M508 38.5H484C471 38.5 462.5 53 462.5 68.7C462.5 82.5 470 91.8 483.5 91.8C497 91.8 504.3 82.5 504.3 68.7C504.3 55 496 45.5 484 45.5"/></mask><mask id="cy-s1" maskUnits="userSpaceOnUse" x="430" y="80" width="110" height="70"><path class="grow" pathLength="1" d="M507.3 111.4C502 119.5 494 125.5 484 125.5C474 125.5 466 119.5 460.7 111.4"/></mask><mask id="cy-behind" maskUnits="userSpaceOnUse" x="-20" y="0" width="560" height="156"><path fill="#fff" d="M-20 0H484V156H-20Z"/><g fill="#000" stroke="#000" stroke-width="11"><use href="#cy-g"/><use href="#cy-smile"/><path d="M476 45H560V156H476Z"/></g></mask></defs><g class="word"><g mask="url(#cy-behind)"><g class="letters"><use href="#cy-n"/><use href="#cy-u"/><use href="#cy-o2"/><use href="#cy-y"/><use href="#cy-s"/><use href="#cy-o1"/><use href="#cy-c"/></g></g><g class="g"><use href="#cy-g" mask="url(#cy-m1)"/><g class="swing"><use href="#cy-smile" mask="url(#cy-s1)"/></g></g></g></svg></div></div></section>`:k=='notes'?`<section class="notes"><div class="in">${[a,...r].map(([t,x])=>`<div><h2>${t}</h2><p>${x}</p></div>`).join('')}</div></section>`:k=='text'?`<section class="text"><div class="in"><p class="big">${a}</p></div></section>`:k=='full'?`<section class="full">${img(a)}</section>`:k=='panel'?`<section class="panel" ${shade(r[0])} style="background:${r[0]}">${img(a)}</section>`:`<section class="row ${r.length>3?'four':''}" style="--n:${r.length};--r:${a}"><div class="in">${r.map(img).join('')}</div></section>`).join('')+
 `<a class="next" data-dark href="#${next.id}"><div class="in"><span>Next project: ${next.name}</span>${arrow}</div></a>`};
 
 const menu=v=>{document.body.classList.toggle('on',v);$('#open').setAttribute('aria-expanded',v);(v?$('#shut'):$('#open')).focus({preventScroll:true})};
