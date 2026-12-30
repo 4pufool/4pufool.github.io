@@ -46,14 +46,25 @@ Gum.wear(async ({gl, FS, META: A, parts, sh, jaw, bump}) => {
     vec3 i = vec3(.007) + .03*smoothstep(.45, .6, r)*(1. - smoothstep(.8, 1., r))*smoothstep(-.4, .9, d.y);
     k *= 1. - .2*(1. - smoothstep(1., 1.12, r)); k = mix(k, i, 1. - smoothstep(1. - s, 1. + s, r));
     vec2 g = (artB - c - mv*.6 - vec2(col < .5 ? -20. : 19.5, 4.5))/vec2(3., 2.2); return k + .24*exp(-dot(g,g))*(1. - smoothstep(.9, 1., r)); }
+  /* polished surface: the very same light reflections as on the original character, lifted from her own artwork */
+  vec3 gloss(vec3 c, vec2 p){
+    float lum = dot(c, vec3(.3, .59, .11)); vec2 q = (p - vec2(${MID}, 232.))/vec2(196., 236.); float rr = dot(q, q);
+    vec3 o = texture(tex, v).rgb; float g = smoothstep(.55, .80, o.b)*(1. - smoothstep(.80, .92, rr));
+    float skin = smoothstep(.07, .26, lum)*(1. - smoothstep(.75, .95, rr));
+    vec2 u = (p - vec2(${MID}, 408.))/vec2(62., 27.); float lips = 1. - smoothstep(.8, 1.15, length(u)); g *= 1. - lips; skin *= 1. - lips;   // her own lips keep their own shine
+    vec3 k = mix(c, c*c*(3. - 2.*c), .35);                                   // deeper blacks
+    float l = dot(k, vec3(.3, .59, .11)), knee = l < .42 ? l : .42 + (l - .42)*.45; k *= mix(1., knee/max(l, .001), skin);   // calm the old soft glow so the reflections read
+    return mix(k, vec3(.97, .98, 1.), g*.94); }
+  vec3 polish(vec4 t){ vec3 c = t.rgb; float lum = dot(c, vec3(.3, .59, .11)); c = mix(c, c*c*(3. - 2.*c), .5) + smoothstep(.32, .8, lum)*.26; return min(c, vec3(t.a)); }
   vec4 chrome(){
     vec2 dx = dFdx(vB), dy = dFdy(vB);
-    if (isHead < .5) { vec4 c = texture(texB, vB); return vec4(c.rgb*dim, c.a); }
+    if (isHead < .5) { vec4 c = texture(texB, vB); return vec4(polish(c)*dim, c.a); }
     vec2 src = artB; float m = 0., drop = 0.; vec4 k = lid(artB.x);
     if (k.w > .01) { float d = blink*(k.w + .7), y = artB.y, q = k.z - 9., c = q - 22.;      // eyelid carries the liner down
       if (y < k.y) { if (y - d > q) src.y = y - d; else if (y > c && d > .01) src.y = c + 22.*(-22. + sqrt(484. + 4.*d*(y - c)))/(2.*d); }
       float up = k.y - y; drop = y - k.x - d; m = clamp(up/max(fwidth(up), 1e-3) + .5, 0., 1.)*clamp(drop/max(fwidth(drop), 1e-3) + .5, 0., 1.)*smoothstep(.2, 1.4, up + drop); }
     vec3 c = textureGrad(texB, (src - rectB.xy)/rectB.zw, dx, dy).rgb;
+    c = gloss(c, artB);
     if (m > 0.) c = mix(c, artB.x < ${MID} ? eyeB(irisB.xy, look.xy, wB0, 0., drop) : eyeB(irisB.zw, look.zw, wB1, 1., drop), m);
     if (gum.w > 0.) c *= 1. - .3*gum.w*(1. - smoothstep(.7, 1.5, length(artB - gum.xy)/gum.z));
     return vec4(c, 1); }

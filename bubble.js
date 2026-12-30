@@ -14,11 +14,11 @@ title.setAttribute('aria-label', title.textContent);
 title.innerHTML = title.textContent.split(' ').map(w => `<span class="w" aria-hidden="true"><span>${w}</span></span>`).join(' ');
 const words = gsap.utils.toArray('#work h1 .w>span'), cards = () => gsap.utils.toArray('#every a');
 
-const plain = () => { batch.forEach(t => t.kill()); batch = []; armed = false; gsap.killTweensOf([...words, '#sift', ...cards()]); gsap.set([...words, '#sift', ...cards()], {clearProps: 'all'}); };
-const arm = () => { if (armed) return; armed = true; gsap.set(words, {yPercent: 115, rotation: 5}); gsap.set('#sift', {opacity: 0, y: 34}); gsap.set(cards(), {opacity: 0, y: 110, scale: .95}); };
+const plain = () => { batch.forEach(t => t.kill()); batch = []; armed = false; gsap.killTweensOf([...words, '#work .sub', '#sift', ...cards()]); gsap.set([...words, '#work .sub', '#sift', ...cards()], {clearProps: 'all'}); };
+const arm = () => { if (armed) return; armed = true; gsap.set(words, {yPercent: 115, rotation: 5}); gsap.set('#work .sub, #sift', {opacity: 0, y: 34}); gsap.set(cards(), {opacity: 0, y: 110, scale: .95}); };
 const reveal = () => { arm();
   gsap.to(words, {yPercent: 0, rotation: 0, duration: .95, ease: 'back.out(1.5)', stagger: .032, delay: .16, clearProps: 'transform'});
-  gsap.to('#sift', {opacity: 1, y: 0, duration: .8, ease: 'power3.out', delay: .62, clearProps: 'all'});
+  gsap.to('#work .sub, #sift', {opacity: 1, y: 0, duration: .8, ease: 'power3.out', stagger: .14, delay: .5, clearProps: 'all'});
   batch = ScrollTrigger.batch(cards(), {start: 'top bottom+=60', once: true, interval: .08, onEnter: b =>
     gsap.to(b, {opacity: 1, y: 0, scale: 1, duration: 1, ease: 'back.out(1.25)', stagger: .14, delay: .1, clearProps: 'all'})}); };
 
