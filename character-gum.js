@@ -261,7 +261,7 @@ function start() {
   function size() {
     W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) { W = H = 1; return; } const d = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(W*d); cv.height = Math.round(H*d); gl.viewport(0, 0, cv.width, cv.height);
-    S = Math.min(H*.672/690, W*.704/500); OY = PIV[1] - 359;    // keeps the whole figure centred
+    S = Math.min(H*.672/690, W*.704/500); OY = PIV[1] - 359 + (H/2 - Math.min(H*.336, W*.486))*.44/S;    // keeps the whole figure centred
     wake();
   }
   new ResizeObserver(() => { if (ready) { size(); draw(); } }).observe(cv);

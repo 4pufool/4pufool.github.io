@@ -32,7 +32,7 @@ header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:spac
 header.ink{mix-blend-mode:normal;color:#000}
 header>*{pointer-events:auto;min-height:44px;display:flex;align-items:center}
 </style>
-<header><a href="#top">April Portfolio</a><button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<header><a href="#top">My Creative Playground</a><button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
 
 <style>
 h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-width:22ch;text-wrap:balance}
@@ -46,20 +46,15 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 /* bubblegum transition: the hero stays put while you scroll, and Work waits underneath it */
 #desk #gum{z-index:1;max-width:none;margin:0;opacity:0;transition:opacity .5s}#desk #gum.gum-on,#desk #gum.in,#desk img#gum{opacity:1}
 #shy{display:none}
-.gs #shy{--half:min(33.6svh,48.6vw);--f:min(10.4vw,30svh,(50vw - var(--gut) - 21.8svh)/3.35);display:block;position:absolute;inset:0;pointer-events:none}
-#shy .tag{position:absolute;left:50%;top:8svh;translate:-50% 0;margin:0;padding:3px 14px;font-size:14px;line-height:1.4}
+.gs #shy{--half:min(33.6svh,48.6vw);translate:0 calc((50svh - var(--half))*.44);--f:min(13.2vw,30svh,(50vw - var(--gut) - 21.8svh)/2.75);display:block;position:absolute;inset:0;pointer-events:none}
+#shy .tag{position:absolute;left:50%;top:11svh;translate:-50% 0;margin:0;padding:3px 14px;font-size:14px;line-height:1.4}
 #shy p{position:absolute;left:var(--gut);right:var(--gut);top:50%;translate:0 -50%;font-size:var(--f);font-weight:500;line-height:.98;letter-spacing:-.03em;white-space:nowrap}
 #shy .row{display:grid;grid-template-columns:1fr 1fr;column-gap:43.5svh}#shy .l{justify-self:end}#shy .r{justify-self:start}
 #shy .l,#shy .r{display:inline-flex;align-items:center;will-change:transform}
-#shy .arr{width:.72em;margin-right:.07em}#shy .chat{width:.86em;margin-left:.05em}
-@media(max-aspect-ratio:9/10){.gs #shy{--f:min(16.5vw,(50svh - var(--half) - 60px)/1.6)}#shy p{top:auto;bottom:calc(50% + var(--half) - .3em);translate:none}#shy .row{display:flex;justify-content:center;gap:.24em}#shy .arr{width:.6em}#shy .chat{width:.78em}#shy .tag{top:auto;bottom:calc(50% + var(--half) - .3*var(--f) + 2*var(--f) + 10px)}}
+
+@media(max-aspect-ratio:9/10){.gs #shy{--f:min(17.6vw,(50svh - var(--half) - 60px)/1.6)}#shy p{top:auto;bottom:calc(50% + var(--half) - .3em);translate:none}#shy .row{display:flex;justify-content:center;column-gap:0}#shy .l,#shy .r{justify-self:auto}#shy .tag{top:auto;bottom:calc(50% + var(--half) - .3*var(--f) + 2*var(--f) + 3px)}}
 @media(max-aspect-ratio:9/10) and (max-height:700px){#shy .tag{display:none}}
 .gs #desk.popped #shy{visibility:hidden}
-#cube{position:absolute;left:calc(50% + min(19vw,31svh));top:11svh;width:clamp(96px,19svh,190px)}
-#desk #cube img{position:static;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;animation:drift 7s ease-in-out infinite}
-@keyframes drift{0%,100%{transform:translateY(-7%) rotate(-7deg)}50%{transform:translateY(8%) rotate(6deg)}}
-.gs #desk.popped #cube{visibility:hidden}
-@media(max-aspect-ratio:9/10){#cube{left:68%;top:78svh;width:min(24vw,17svh)}}
 #home.solo>:not(#work){display:none!important}
 .gs{--run:230svh;--hold:45svh}
 .gs #show{position:relative;z-index:2;height:calc(100svh + var(--run) + var(--hold));pointer-events:none}
@@ -75,8 +70,7 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 </style>
 <main id="home">
 <section id="show" aria-label="Hello"><div id="desk">
-<div id="shy"><span class="tag">SAY HI</span><p aria-label="No need to be shy."><span class="row" aria-hidden="true"><span class="l"><svg class="arr" viewBox="0 0 76 34" fill="none" stroke="currentColor" stroke-width="5.4"><path d="M0 17h72M57 2l15 15-15 15"/></svg>NO</span> <span class="r">NEED<svg class="chat" viewBox="0 0 96 100" fill="none" stroke="currentColor" stroke-width="8"><path d="M57 81.500C54 82.500 51 83 47.500 83 23 83 5 66 5 44.500S23 5 47.500 5 91 22 91 46c0 21-15 36-34 47z"/><path stroke="none" fill="currentColor" d="M25 40h9v9h-9zM43.500 40h9v9h-9zM62 40h9v9h-9z"/></svg></span></span><span class="row" aria-hidden="true"><span class="l">TO BE</span> <span class="r">SHY.</span></span></p></div>
-<div id="cube"><img src="cube.webp" alt="" width="640" height="640"></div>
+<div id="shy"><span class="tag">SAY HI</span><p aria-label="April ©Portfolio"><span class="row" aria-hidden="true"><span class="l">APR</span><span class="r">IL&copy;&#xFE0E;</span></span><span class="row" aria-hidden="true"><span class="l">PORT</span><span class="r">FOLIO</span></span></p></div>
 <canvas id="gum" tabindex="0" role="img" aria-label="Glossy character with four braids who looks towards your cursor and blows a bubblegum bubble as you scroll"></canvas>
 </div></section>
 

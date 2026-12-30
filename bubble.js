@@ -42,8 +42,7 @@ const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {
 }});
 tl.to(bubble, {v: 1, duration: .94, onUpdate: () => { Gum.set(bubble.v);
   tone(bubble.v > .88 && !desk.classList.contains('popped')); }}, .03);   // menu text turns black on pink
-tl.to('#shy .l', {x: () => -innerWidth*.16, duration: .45, ease: 'power2.in'}, .4).to('#shy .r', {x: () => innerWidth*.16, duration: .45, ease: 'power2.in'}, .4);
-tl.to('#cube', {x: () => innerWidth*.45, y: () => (innerWidth/innerHeight < .9 ? .2 : -.3)*innerHeight, rotation: 70, duration: .42, ease: 'power2.in'}, .42);   // the bubble pushes the cube away
+tl.to('#shy .l', {x: () => innerWidth/innerHeight < .9 ? 0 : -innerWidth*.16, duration: .45, ease: 'power2.in'}, .4).to('#shy .r', {x: () => innerWidth/innerHeight < .9 ? 0 : innerWidth*.16, duration: .45, ease: 'power2.in'}, .4);
 tl.to({}, {duration: .001}, .999);
 
 /* other views, filters and in-page links */
