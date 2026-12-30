@@ -65,7 +65,7 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 .gs #desk.popped #shy{visibility:hidden}
 #work .intro .sub{max-width:34em;margin:clamp(16px,1.6vw,24px) 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.45;text-wrap:pretty}
 #home.solo>:not(#work){display:none!important}
-.gs{--run:230svh;--hold:45svh}
+.gs{--run:230svh;--hold:12svh}
 .gs #show{position:relative;z-index:2;height:calc(100svh + var(--run) + var(--hold));pointer-events:none}
 .gs #desk{position:sticky;top:0;height:100svh;max-height:none;aspect-ratio:auto}
 .gs #desk.popped{background:none}.gs #desk.popped [data-k]{visibility:hidden}.gs #desk.gone{visibility:hidden}
@@ -99,7 +99,8 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 </style>
 <style>
 #work{background:#000;color:#fff}
-#work .intro{padding-top:clamp(150px,20vw,280px);padding-bottom:0}
+#work .lead+section{padding-top:clamp(20px,2.6vw,40px)}
+#work .intro{padding-top:clamp(130px,13vw,200px);padding-bottom:0}
 #work h1{font-size:clamp(32px,4.1vw,64px);line-height:1.2;max-width:25ch;outline:0}
 #sift{display:flex;align-items:baseline;gap:14px 40px;margin-top:clamp(44px,7vw,112px);border-top:1px solid #3a3a3a;padding-top:clamp(24px,3vw,44px)}
 #kinds{display:flex;flex-wrap:wrap;gap:0 8px}
@@ -108,6 +109,7 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 #kinds button::before{content:"";position:absolute;z-index:-1;inset:9px 0;border:1px solid #fff;border-radius:99px;transition:background .2s}
 #kinds button:hover::before{background:#2c2c2c}#kinds [aria-pressed=true]{color:#000}#kinds [aria-pressed=true]::before{background:#fff!important}
 #every{align-content:start;min-height:70vh}
+#home:not(.solo) #work .lead+section{padding-bottom:clamp(28px,3.6vw,56px)}
 #all{display:block;margin:clamp(48px,6vw,96px) auto 0;min-height:44px;padding:0 20px;font-size:20px}#all:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 @media(max-width:700px){#sift{flex-direction:column}}
 </style>
@@ -135,15 +137,15 @@ h1{font-size:clamp(36px,5.6vw,88px);line-height:1.1;letter-spacing:-.025em;max-w
 
 
 <style>
-#connect{min-height:calc(100svh - 80px);display:grid;align-content:center}
-#connect{padding-bottom:0}
+#connect{--p:clamp(40px,calc((61svh - 370px)/2),100px);padding-top:calc(var(--p) + 30px)}
+#connect{padding-bottom:max(20px,calc(var(--p) - 46px))}@media(max-width:1000px){#connect{padding-bottom:52px}}
 @media(min-width:701px){footer .low>*{flex:1 1 0}footer .low>:nth-child(2){text-align:center}footer .low>:last-child{text-align:right}}
 #connect .in{width:100%;text-align:center}#connect .btns,#connect ul{justify-content:center}
 #connect{position:relative;overflow-x:clip}
-@media(max-width:1000px){#connect{min-height:calc(100svh - 64px)}}
 #connect .in{position:relative}
 #connect h2{position:relative;width:fit-content;margin:0 auto clamp(12px,2.4svh,28px);font-size:min(15vw,19svh);font-weight:400;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;user-select:none;-webkit-user-select:none}
 @media(min-aspect-ratio:1/1){#connect h2{font-size:min(11vw,19svh)}}
+@media(min-aspect-ratio:1/1) and (min-width:1150px) and (max-height:760px){#connect h2{font-size:min(11vw,16svh)}#connect{padding-top:66px}}
 .stk{position:absolute;aspect-ratio:5/3;height:auto;overflow:visible;pointer-events:none}
 #connect .btns{gap:8px;margin-bottom:clamp(14px,2.6svh,32px)}#connect .pill{min-height:36px;padding:0 clamp(14px,1.4vw,20px);font-size:13px}
 #connect .pill:not(:hover){background:#000}
